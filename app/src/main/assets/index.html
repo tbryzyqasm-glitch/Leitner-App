@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><meta name="theme-color" content="#F5EBDD">
+<title>جعبه لایتنر</title>
+<style>
+:root{--cream:#F5EBDD;--button:#EAD8C2;--ink:#574637;--muted:#897968;--line:#CFCBC5;--green:#80F78B;--yellow:#FFF58A;--red:#FF3B43}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Tahoma,Arial,sans-serif}.app{width:min(100%,430px);min-height:100svh;margin:0 auto;padding:18px 14px 100px}.header{display:flex;align-items:center;justify-content:center;min-height:50px;margin-bottom:12px}.header h1{font-size:21px;margin:0;font-weight:700}
+.daily-wallet{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:15px}.daily-wallet>div{background:#FFFCF7;border:1px solid #E8DED2;border-radius:12px;padding:10px;text-align:center;display:flex;flex-direction:column;gap:5px}.daily-wallet span{font-size:10px;color:var(--muted)}.daily-wallet strong{font-size:21px;color:#8B6B4C}.spend-points{grid-column:1/-1;border:0;border-radius:11px;background:#B89570;color:white;padding:11px;font:700 12px Tahoma,Arial,sans-serif;cursor:pointer}.spend-points:disabled{opacity:.45;cursor:not-allowed}.word-puzzle-panel.lift-out{animation:puzzle-lift .48s cubic-bezier(.65,0,.8,.2) both}@keyframes puzzle-lift{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-115%) scale(.97)}}
+.calendar{background:#fff;border:1px solid var(--line);border-radius:19px;padding:13px 10px 12px}.month{display:flex;align-items:center;justify-content:space-between;margin:0 3px 11px}.month strong{font-size:18px}.month button{width:32px;height:32px;border:0;border-radius:50%;background:var(--cream);color:var(--ink);font-size:22px;cursor:pointer}.weekdays,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));column-gap:4px;row-gap:5px}.weekdays{margin-bottom:7px}.weekdays span{text-align:center;font-size:10px;font-weight:700;white-space:nowrap;color:#66594D;padding:4px 0}.day,.blank{height:36px;min-width:0}.day{position:relative;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:14px Tahoma,Arial,sans-serif;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:transform .16s,background .16s}.day:active{transform:scale(.95)}.day.today{outline:2px solid #B89570;outline-offset:1px;font-weight:700}.day.selected{box-shadow:inset 0 0 0 1.5px #8C6C4E}.day.green{background:var(--green);border-color:#9BD9A1}.day.yellow{background:var(--yellow);border-color:#E4D77B}.day.red{background:var(--red);border-color:#E58C90}.day.score-low{border:3px solid #D62828}.day.score-ok{border:3px solid #CD7F32}.day.score-good{border:3px solid #C0C0C0}.day.score-excellent{border:3px solid #D4AF37}.day-mark{position:absolute;right:3px;bottom:1px;font-family:Arial,sans-serif;font-weight:900;line-height:1;pointer-events:none}.day.green .day-mark{color:#006400;font-size:13px;animation:tick-in .55s cubic-bezier(.2,.8,.2,1) both}.day.red .day-mark{color:#8B0000;font-size:15px;animation:cross-spin .8s cubic-bezier(.2,.8,.2,1) both}@keyframes tick-in{0%{opacity:0;transform:scale(.2) rotate(-35deg)}65%{opacity:1;transform:scale(1.35) rotate(8deg)}100%{opacity:1;transform:scale(1) rotate(0)}}@keyframes cross-spin{0%{opacity:0;transform:rotate(-180deg) scale(.2)}75%{opacity:1;transform:rotate(18deg) scale(1.15)}100%{opacity:1;transform:rotate(0) scale(1)}}
+.legend{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:13px;font-size:11px}.legend span{display:flex;align-items:center;gap:5px;white-space:nowrap}.swatch,.dot{width:12px;height:12px;border:1px solid #c9c4bd;border-radius:4px;display:inline-block}.selected-info{margin-top:11px;background:var(--button);border-radius:14px;padding:11px 13px;font-size:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}.selected-info strong{font-size:13px}
+.practice{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px}.practice h2{font-size:14px;margin:0 0 10px}.categories{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.category{border:1px solid #D7C6B3;background:var(--button);border-radius:12px;padding:9px 13px;color:var(--ink);font:12px Tahoma,Arial,sans-serif;cursor:pointer}.category.active{background:#C9A987;color:#fff;border-color:#C9A987}.start{width:100%;border:0;border-radius:13px;background:#B89570;color:white;padding:13px 10px;font: bold 14px Tahoma,Arial,sans-serif;cursor:pointer}.start:active{transform:scale(.985)}.start:disabled{opacity:.48;cursor:not-allowed}.message{font-size:11px;color:var(--muted);text-align:center;min-height:16px;margin:9px 0 0}.message.locked{color:#C62828;font-weight:700;background:#FFF0F0;border:1px solid #F3B5B5;border-radius:10px;padding:9px}
+.empty-categories{font-size:12px;color:var(--muted);text-align:center;padding:12px 8px;border:1px dashed #D7C6B3;border-radius:12px;margin-bottom:12px}
+.practice-page{display:none;margin-top:12px}.practice-page.show{display:block}.practice-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}.back-btn{border:0;border-radius:11px;background:var(--button);color:var(--ink);padding:9px 13px;font:12px Tahoma,Arial,sans-serif;cursor:pointer}.practice-title{font-size:17px;font-weight:700;margin:0}.cards-count{font-size:11px;color:var(--muted);margin:0 0 12px}.flashcard-wrap{perspective:1100px;margin:12px 0 15px}.flashcard{position:relative;min-height:245px;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.75,.25,1);}.flashcard.flipped{transform:rotateY(180deg)}.flashcard-face{position:absolute;inset:0;min-height:245px;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 7px 18px #57463712;padding:22px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow-wrap:anywhere;white-space:pre-wrap}.flashcard-back{transform:rotateY(180deg);background:#FFFCF7}.flashcard .card-number{position:absolute;top:15px;right:16px;font-size:10px;color:var(--muted)}.flashcard .question{font-size:19px;font-weight:700;line-height:1.9}.flashcard .answer{font-size:17px;font-weight:700;line-height:1.9}.show-answer-btn,.answer-choice{border:0;border-radius:13px;padding:13px 15px;font: bold 13px Tahoma,Arial,sans-serif;cursor:pointer}.show-answer-btn{width:100%;background:#B89570;color:white}.answer-check{display:none;margin-top:13px;text-align:center;background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px}.answer-check.show{display:block}.answer-check p{font-size:13px;font-weight:700;margin:0 0 11px}.answer-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.answer-choice.yes{background:#80F78B;color:#315B35}.answer-choice.no{background:#FFB8B8;color:#743333}.no-cards{font-size:12px;color:var(--muted);text-align:center;padding:18px;background:#fff;border-radius:14px}.practice-finish{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center;font-size:14px;line-height:2}.practice-finish strong{font-size:18px}.practice-question{background:#F9F4ED;border:1px solid #D8C9B9;border-radius:16px;padding:20px;text-align:center;font-size:19px;font-weight:400;line-height:1.9;margin-bottom:12px;overflow-wrap:anywhere}@keyframes practice-out-right{from{opacity:1;transform:translateX(0)}to{opacity:0;transform:translateX(55px)}}@keyframes practice-in-left{from{opacity:0;transform:translateX(-55px)}to{opacity:1;transform:translateX(0)}}.practice-cards-out>*{animation:practice-out-right .24s ease forwards}.practice-cards-in>*{animation:practice-in-left .28s ease both}.nav.nav-locked{opacity:.38;filter:grayscale(.45);cursor:not-allowed;pointer-events:none}.practice-options{display:grid;grid-template-columns:1fr 1fr;gap:9px}.practice-option{width:100%;min-height:58px;padding:11px 8px;border:1px solid #D8C9B9;border-radius:13px;background:#F9F4ED;color:var(--ink);font:400 12px/1.7 Tahoma,Arial,sans-serif;cursor:pointer;overflow-wrap:anywhere}.practice-option:disabled{cursor:default;opacity:1}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,430px);padding:8px 12px calc(9px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1.08fr 1fr;gap:8px;background:var(--cream)}.nav{height:57px;border:0;border-radius:18px;background:var(--button);color:var(--ink);font:12px Tahoma,Arial,sans-serif;cursor:pointer;transition:transform .2s,background .2s;font-weight:600}.nav.active{background:#C9A987;color:#fff;transform:translateY(-4px) scale(1.035);box-shadow:0 4px 10px #73563b20}
+/* جابه‌جایی واقعی صفحه‌ها: صفحهٔ قبلی خارج و صفحهٔ تازه از سمت مقابل وارد می‌شود */
+.page-stage{position:relative;min-height:calc(100svh - 118px);overflow:hidden;isolation:isolate}
+.page-stage.in-from-right{animation:page-enter-right .36s cubic-bezier(.22,.75,.25,1) both}
+.page-stage.in-from-left{animation:page-enter-left .36s cubic-bezier(.22,.75,.25,1) both}
+.page-stage-out{position:absolute;top:18px;left:14px;right:14px;bottom:100px;min-height:calc(100svh - 118px);overflow:hidden;z-index:5;pointer-events:none;background:var(--cream)}
+.page-stage-out.out-to-left{animation:page-exit-left .36s cubic-bezier(.22,.75,.25,1) both}
+.page-stage-out.out-to-right{animation:page-exit-right .36s cubic-bezier(.22,.75,.25,1) both}
+@keyframes page-enter-right{from{transform:translateX(100%);opacity:.85}to{transform:translateX(0);opacity:1}}
+@keyframes page-enter-left{from{transform:translateX(-100%);opacity:.85}to{transform:translateX(0);opacity:1}}
+@keyframes page-exit-left{from{transform:translateX(0);opacity:1}to{transform:translateX(-100%);opacity:.85}}
+@keyframes page-exit-right{from{transform:translateX(0);opacity:1}to{transform:translateX(100%);opacity:.85}}
+@media(prefers-reduced-motion:reduce){.page-stage.in-from-right,.page-stage.in-from-left,.page-stage-out,.extra-game-card.rise-in{animation-duration:.01ms}}
+@media(max-width:360px){.app{padding-inline:10px}.weekdays span{font-size:9px}.day,.blank{height:32px}.day{font-size:13px}.weekdays,.days{column-gap:3px;row-gap:4px}}
+
+.add-page{display:none;margin-top:12px}.add-page.show{display:block}.add-panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px;margin-bottom:11px}.add-panel h2{font-size:14px;margin:0 0 11px}.add-btn{width:100%;border:0;border-radius:12px;background:var(--button);color:var(--ink);padding:12px;font:13px Tahoma,Arial,sans-serif;font-weight:700;cursor:pointer;margin-top:7px}.add-btn.primary{background:#B89570;color:#fff}.add-field{width:100%;border:1px solid #D7C6B3;border-radius:11px;background:#fff;padding:11px 12px;color:var(--ink);font:13px Tahoma,Arial,sans-serif;margin:5px 0 8px;outline:none;resize:vertical}.add-field:focus{border-color:#B89570}.add-label{font-size:11px;color:var(--muted);display:block;margin-top:7px}.add-select{width:100%;border:1px solid #D7C6B3;border-radius:11px;background:#fff;color:var(--ink);padding:11px;font:13px Tahoma,Arial,sans-serif}.add-help,.add-feedback{font-size:11px;color:var(--muted);line-height:1.9;margin:8px 0 0}.add-feedback{color:#765D45;min-height:18px}.add-file-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.add-file-actions .add-btn{font-size:11px;padding:11px 6px}.add-hidden-file{display:none}.add-card-preview{border:1px solid #E8DED2;border-radius:11px;padding:9px;margin-top:7px;font-size:12px}.add-card-preview strong{display:block;margin-bottom:5px;overflow-wrap:anywhere}.add-card-preview span{color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}.add-inline{display:flex;gap:8px;align-items:center}.add-inline .add-btn{flex:1}
+
+.extra-page{display:none;margin-top:12px}.extra-page.show{display:block}.extra-game-card.rise-in,.extra-home.rise-in{animation:game-card-rise .48s cubic-bezier(.2,.75,.25,1) both}@keyframes game-card-rise{0%{opacity:0;transform:translateY(90px)}100%{opacity:1;transform:translateY(0)}}
+.extra-game-card{position:relative;width:100%;min-height:112px;border:1px solid #D7C6B3;border-radius:18px;background:#fff;color:var(--ink);padding:18px 64px 18px 16px;text-align:right;display:flex;flex-direction:column;gap:7px;cursor:pointer;box-shadow:0 4px 14px #5746370b}.extra-game-icon{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:30px}.extra-game-name{font-size:16px;font-weight:700}.extra-game-desc{font-size:11px;color:var(--muted)}.extra-game-arrow{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:21px;color:#A18160}.word-puzzle-panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:13px;box-shadow:0 8px 22px #57463712;transform-origin:top center}.word-puzzle-panel.drop-in{animation:puzzle-drop .55s cubic-bezier(.18,.8,.25,1) both}@keyframes puzzle-drop{0%{opacity:0;transform:translateY(-110%) scale(.97)}70%{opacity:1;transform:translateY(7px) scale(1)}100%{opacity:1;transform:translateY(0) scale(1)}}.puzzle-top{display:flex;align-items:center;gap:12px;margin-bottom:16px}.puzzle-top strong{font-size:15px}.puzzle-progress{font-size:11px;color:var(--muted);text-align:center;margin:8px 0 12px}
+.speed-timer{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#FFFCF7;border:1px solid #E8DED2;border-radius:12px;padding:9px 11px;margin:8px 0 12px;font-size:11px;color:var(--muted)}.speed-timer strong{font-size:14px;color:#765638;font-variant-numeric:tabular-nums}.speed-timer .timer-best{color:#27833C}.speed-timer .timer-caption{display:block;font-size:9px;margin-bottom:3px}.speed-timer .timer-side{text-align:center;min-width:0;flex:1}.speed-timer .timer-divider{height:28px;width:1px;background:#E8DED2}.speed-record{margin-top:8px;padding:9px;border-radius:11px;background:#F1F8EF;color:#326B39;font-size:11px;text-align:center}/* حرکت سؤال‌ها: سؤال قبلی به راست می‌رود و سؤال تازه از چپ وارد می‌شود */
+#word-puzzle-content,#reverse-puzzle-content{overflow:hidden}
+.question-slide-out>*{animation:question-out-right .28s cubic-bezier(.4,0,.7,.2) both}
+.question-slide-in>*{animation:question-in-left .32s cubic-bezier(.2,.75,.25,1) both}
+@keyframes question-out-right{from{opacity:1;transform:translateX(0)}to{opacity:0;transform:translateX(90px)}}
+@keyframes question-in-left{from{opacity:0;transform:translateX(-90px)}to{opacity:1;transform:translateX(0)}}
+#match-words-content{overflow:hidden}
+.match-page-out-left{animation:match-page-out-left .32s cubic-bezier(.4,0,.7,.2) both}
+.match-page-in-right{animation:match-page-in-right .36s cubic-bezier(.2,.75,.25,1) both}
+@keyframes match-page-out-left{from{opacity:1;transform:translateX(0)}to{opacity:0;transform:translateX(-100%)}}
+@keyframes match-page-in-right{from{opacity:0;transform:translateX(100%)}to{opacity:1;transform:translateX(0)}}
+.day.before-install{background:#E4E2DF!important;border-color:#D2CFCA!important;color:#A6A29C!important;cursor:default;box-shadow:none!important;outline:none!important}
+.day.before-install:active{transform:none}
+.puzzle-word{min-height:115px;border-radius:17px;background:#FFFCF7;border:1px solid #E8DED2;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;font-size:23px;font-weight:700;line-height:1.8;animation:word-appear .35s ease both}@keyframes word-appear{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:translateY(0)}}.puzzle-instruction{text-align:center;font-size:12px;margin:15px 0 10px}.puzzle-options{display:grid;grid-template-columns:1fr 1fr;gap:9px}.puzzle-option{min-height:58px;padding:10px;border:1px solid #D8C9B9;border-radius:13px;background:#F9F4ED;color:var(--ink);font:12px/1.7 Tahoma,Arial,sans-serif;cursor:pointer;transition:background .18s,border .18s,transform .18s}.puzzle-option:disabled{cursor:default;opacity:1}.puzzle-option.correct{background:#80F78B;border-color:#42B653;color:#24552B}.puzzle-option.wrong{background:#FF3B43;border-color:#C91F29;color:#fff;animation:wrong-shake .42s ease}.puzzle-option.reveal-correct{background:#80F78B;border-color:#42B653;color:#24552B}@keyframes wrong-shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}.puzzle-feedback{text-align:center;min-height:26px;margin:12px 0 0;font-size:12px;font-weight:700}.puzzle-finish{text-align:center;padding:20px 10px}.puzzle-score{font-size:42px;font-weight:800;color:#8B6B4C;margin:12px 0}.puzzle-finish p{font-size:13px;line-height:1.9}.puzzle-again{width:100%;border:0;border-radius:13px;background:#B89570;color:white;padding:13px;font:700 13px Tahoma,Arial,sans-serif;cursor:pointer;margin-top:8px}
+
+.confirm-overlay{position:fixed;inset:0;background:#2d211b88;display:none;align-items:center;justify-content:center;padding:22px;z-index:9999}.confirm-overlay.show{display:flex}.confirm-box{width:min(100%,340px);background:#FFFCF7;border:1px solid #D8C7B5;border-radius:19px;padding:22px 18px;box-shadow:0 15px 45px #0003;text-align:center;animation:confirm-pop .22s ease-out}.confirm-box p{font-size:15px;line-height:2;margin:0 0 18px;font-weight:700}.confirm-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.confirm-actions button{border:0;border-radius:12px;padding:12px;font:700 13px Tahoma,Arial,sans-serif;cursor:pointer}.confirm-yes{background:#B89570;color:white}.confirm-no{background:#EAD8C2;color:#574637}@keyframes confirm-pop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+
+/* فروشگاه کارت: دکمه‌های فلزی با نوار نور متحرک */
+.card-shop-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 16px}
+.card-shop-option{position:relative;isolation:isolate;overflow:hidden;min-height:84px;border:1px solid #ffffff88;border-radius:16px;padding:14px 8px;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;font:700 15px Tahoma,Arial,sans-serif;box-shadow:inset 0 1px 2px #ffffff90,inset 0 -3px 8px #0002,0 5px 12px #57463718;transition:transform .22s ease,box-shadow .22s ease,filter .22s ease}
+.card-shop-option span{position:relative;z-index:2;filter:drop-shadow(0 1px 1px #fff8)}
+.card-shop-option::after{content:"";position:absolute;z-index:1;top:-65%;left:-45%;width:30%;height:230%;transform:rotate(24deg);background:linear-gradient(90deg,transparent,var(--shine-soft) 20%,var(--shine-strong) 48%,var(--shine-soft) 56%,transparent);animation:metal-shine 3.8s ease-in-out infinite;pointer-events:none}
+.card-shop-option:hover{transform:translateY(-5px) scale(1.045);box-shadow:inset 0 1px 3px #fff,0 10px 20px #57463730;filter:brightness(1.06)}
+.card-shop-option:active{transform:translateY(-1px) scale(1.015)}
+.card-shop-option.basic{background:linear-gradient(145deg,#fffdf8,#e8ddca 48%,#d9c6a9);color:#6e5133;border-color:#d6c3a6}
+.card-shop-option.copper{color:#f2b58f;text-shadow:0 1px 2px #51250f,0 0 7px #d98a5a;--shine-soft:#d98a5a88;--shine-strong:#f0a06b; background-image:linear-gradient(145deg,#d58b61cc,#b86b43cc 25%,#71391fcc 65%,#99502fcc),url("data:image/webp;base64,UklGRo4MAABXRUJQVlA4IIIMAACwRgCdASq6AGYAPm0ukkYkIqGhKfFPKIANiWkA1PaAfgAWkLwoxL89cSHEf2W6jXfXih37/NNSi5pVLJczYPNQ4SSXVgg6KR5FIKdLj4VybfvayXPowOdYvWzYBgumdFTB4rd+XF6D6n56VuakDedZZe6budP9r9oJPSmVwovwdAfSP8Cj/LfXtKhcD/WLOuvpc1KiIMiBOLGNT8SQjMLkEiX/zYv/UzoEW8/Jh1N4jux238SxE0IRt7J9DxfFRWduONyoqto1+7x2zhwp9vvk2rUi9da7jgVdpS159DhqNz6X3uXuZRdYzru2MoDc3Fj6aDXCFQP5T2Nr3DNZc+d8cABTdeeWmPSy/+fRTYx/BCiWuSuGnY57D2XXAJmD7ppdZ7bnDaCJ4IPW04UlXrZtC8COdH3UnTUa4t2oZDdIoSjNhMXJOaD19zCCAoG7qeyZE32Mg8HoQ4PehTtRNkHgKkO8umIY6WTctCjR3WruaCiP5ulbDSFC1Ugg3oninP8v0lbRKkK0ZZhdOUPUsSI76u9m5b5bK9JnjYe9M3+K06BretvqniNp+dbwAV4n9TGUH5/k7RW/UHhXDUFvYj545XOOTb/UMhryuVYDjtrUVd6fAJNPqmzgWnXKZHVmLJTB60K/oiTMbT4U7HRxuUcFqWXpA8S/W5q5I5RZdabd5aH0oaYLK0izfWDFJUbZlmSp0IGLuzaxJnzWe8/e8CCmtcXZueXrOy8vCidxRfX/LrKCZyBjddywNZ+f7yDgAP6OZ4n8/KGP1A78K5Nb2kpCkcuFV2nQOePheZ1VYW1M5zqCdUn//izu5LddX//LPn8NnT1PNyBT+9F8POhXYqLLbX6ijLFeg6bRQI0htNwxI2eQPISJh10fXNcResaqGQjwNc82CxdA5j8nOM9X2VGNygP+A0xAZ0hm4coGYtCYP0BayOEnr/rfjY4rZ4T7llcqyT3Sd2gsUjqVGU/gsf8YzwVxBJzkbk6Bhf6ZdjgYSugE9s+J4muGzKP93JCtGSv0Bs8pXKlYFEjZ5hjYaZwyIsNa4lxRF6UIDspnylmUhHkK5/EnPGp20Ish3q8dROSyfD2LCfd31288vnSrYjTRYUzoKdzh6w/N7qqrjJxnzqujwePSZvIgDeoB7qGugtCWh3RCvXYNzAHHSzlCXFWKbtW+HRR8bTMSZABWq+kBhVRdZ0B8KF09QDL6+Idir36zvg9JB5rNKuZNeNSstex+hpqp125QGQLffBYIRpQyBt/V7Am+ePh5yiQU2VyDag/cgHf/rz7WFQ+rS0NQLn090wDudJX56ypQOxTPcKJqJLd8K2nAg56UKwyjtZF4GVzYn5Ysi3YRfEXuimgSfdc/Sbojd6mN+9MB5/ydJL2b9/ZxSCgOleAvWp6Ew6JOQWY17ZRWZRw2kYKzjWzKWl9gcN1mir83LWMrBBKhUy4gTx4UZP5sJJ9lE6QbOFKWcLLOLcuWhxv4rO3IF92cxpzAho2bznY9cyS/COS+xXadtTjJJfetqE3O7Z3kTHZ5RpPx9wwj5jke4xuPbLX+WITXWj2Ifnj7+GSCZNN2i0Do+MWvPRQ6ejigWQBi3pPlnp2YAxHmBbx8p4cMlfwsLGiBbB3D2dCjE5r/yOFiFDMD553yXnrYYXeKc3/rUoF7ZH6UnH/euDbHyNk/vu4JNQ8HW2tK5YsGfxMNbK8qtqK9cjZ8gERYbJUNiPit58gEqaziYSJD66UvM1TtKYVSSPtjtUdmqTNNdm2+7x8u2xAI8HUKtJ07Cm1vWAkuv4s60cPuun7Zxx8oNdT2zazxjAbbH0AX6psw0acBQ1umqT29hgjwCarrd/bsvhejV4LHrY++WcESUXc3TdNVjwHTjSdTg+1Q1EjJOPoWT+K1TPX/9SO5opu8PnKvqR7j8dwTSGiA/Z9SYRGqfb0HGoJjCoaeuT652/vdNTriLz7V44OF3lwWnutPl6p8UP/RGU4fjLbn74cQRK/OP3269cp5qBrZ6TbUX2uv8gC14Kbs2f1JM/HCT9Kgjy3zpcGDkMGLdKW+MhSvM5TarfSsBQL2blfBHwdCN1qSobpVb4BoqrWl5IMtPYn48NyY1YndzEc20cF6ZbELj3ZEwfk1sSoJR/zHPuYf5JRWoS+2sMz+cpC9kdn8emW/mfmyVfx6e3BKIa13IsVC0b6PRLpd1ymHTKpwBRwvX9vk6Z+Fnk99EDMSL6+YaqoFN2TKkHM6Tx/31RpPz1yNnmdOSp61h5QKDSbUbdJUhkVnob/b99HKKBMytWkRbhoJGho88+zTxGYuDH2RtAJjHS3FWodQjlKcCNG8hCwS0zIV+NKsjsjSdKASVxp0BSW5SmRSeGrgml9qdHS+foBHdm+Ic3Aw+X/I8mMuhAUpXVcfQ8CvkczxJU/WAb2D5rwQX0de89t39srarWZnI2WjmZ4sE+xtlUI6xhrrufbe3mhnuynvmonqWU7pMVcCoNKs9MPwB6S7qllLjT80IdMLChm7Zt/AWGvKys72qQPmX88KB0zk0VhpT+NgtRlEdqor4TnyHibx01tCQFcDcD9x4r3sYrDI4O02mTu0EAA7uVhWDp/IkSMDgDF78OSFfrYQQK6kaoe/Lv8re9tF8ZUvQDf391w97NDTbEZyQ7Wk+4GV8hYZvY8qDyzoU3zKwzHXjTtCtkQMHP82eCn9gaJEk7euYjLWDrfGF89jnOZ4cwSAfPjYsGFpsGEgLOU63Ss6xKfbD5h9NzfXbMrZ9lo3Sc9MlLcb7hDXvrleOVzS+nDz3UYhdU0HW8lt8L/9QRBek5D264f2dwSx3YQ3YkvsVSkXL/TgvlUVygaeOtAjO1r9JdWfJzn1kJk9ZomEpUB5qSIRSXA1YRthivSWi2dexM/A8AyL/QCqy7KaXtKrBp7uv2WbynvFagu0EN1akvICPyJv/hxbOBjmMT6vrRa+8PBRBNYvktoT8Baq7PBDv71n/6Cj2SQWrhCyiX/0UEUr8uZ13EVD+fGMmsMmApVPc2vlVZLAde3vxtN7QMB6iU/keuEqIvq0uYuxPwhoci106JBw8NxklhtkKWiYEdwDTRQI3LMm4CaVort5FctBPXgp3oDlwCvDk3B5iEwbTbq1x+GtlSsJuUEFeUcQA4i0RJeLNa9qEbyEcV19AdrRSk95li+J+74DOWr7AcMTbv5ZEM+uyVYAuMq5TLFe0KmfaXBci6XS2a0gLTMmQkIcxcjZAWe9KDPCjgrCbeGJ8byS5M50j4haBwT9KQun+B6x5N8s62GCSgELWos6eIsalhXoGF4VVvB3cVBMP/ok9JcCD6wPyJrTlVOCNDOcX0jUPwJiqmqa4EqbuRfdkm/NCQTje4lMjAhhYyub9sFrl+EzVIxK+hxnYl/fUgmMWelgcipcVy1ufLeS6zuVMTl8+AsFI7inqZ0Pr2sj9GDJjd/Kpp+kFwvbIr8brscPFfdbE7c4utUOI0ym7coSWgz6kfWcx2FK96+aIvApiA+l5QkdUyKTqGQGNlxSkc1dSXlz5ekvFmX5ofIB7wJuSN2g6rewYBWEm1xp020arULOmsGGmX4gZ6MvXC0uv1HJ8CMd9Fllb/kfFmrk1rLZD8J3kgFnbdAmi9n+ShZGOWpsq3kmlH7Tip1LtQ54/svixZ9TA54h35kHdzWw+Bnwk/e0JoYCduIVK0PGMr5NtAiGQ26r813KOC2OPieAY31zFcJ245qlhgTjR7ePPnTEE4G18gFca8gdQXugoXTIdFlKcckuh1Ooxy5C1eQmQ2WQglJrDso0rZN53ar3duTi/zqCB6fuZ90GZAIn2du+ogauVE3hGImblbfTk7S2yif+HzCetDtOgRcanmB4bmucpfZ7J2Vyrt44bCeyG8NxGCTXBpVuSHKuh4FlhbhgGMIYk4IxDBM5CzhcnE1sowKgKBqiSynASrxNylvDKsBZUcLTELq12YfzMGBn9NrThFTTsqeG/Rv2ygAPViWE3Ira/C8eFG5wL3TjKe9L+VK1CcGMNOvQVwd/OIoAIIKND9lLfggYD5Bx6pf6Unz8eer3+j0IeYHXpo7EwhlYSWOW7dc1z7brjb0ppc6cn8iH6UJ/0YpCWiO3zq84JwFI00pIYzFa5s9xyIJ5GbRg7IybKXYak+hhtyt+o5bXTwkWhc4I1Pn/ZhsSWYPveNzF6egB4iexwsV78crERueoAbUGekyxFgOeC+IE7mE098ngSaPTf2yPyCHyf9bK0lU5eJoGOBwaiwy1KuhSmsyC82BgdGAA");background-size:cover;background-position:center;color:#fff4e9;text-shadow:0 1px 2px #51250f}
+.card-shop-option.silver{color:#eef1f5;text-shadow:0 1px 2px #555d68,0 0 7px #cbd2dd;--shine-soft:#cbd2dd99;--shine-strong:#e0e5ed; background-image:linear-gradient(145deg,#e8ebefdd,#a6adb7dd 30%,#777d86dd 68%,#d8dce2dd),url("data:image/webp;base64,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");background-size:cover;background-position:center;color:#fff;text-shadow:0 1px 3px #535b65}
+.card-shop-option.gold{--shine-soft:#e6b94c99;--shine-strong:#f4ce63;grid-column:1/-1;min-height:102px;background:linear-gradient(135deg,#a66c0b 0%,#d9a928 22%,#f0c65b 40%,#b98116 62%,#e6b94c 82%,#815514 100%);border-color:#d9a928;color:#f5d477;font-size:19px;text-shadow:0 1px 2px #80520b,0 0 8px #d9a928;box-shadow:inset 0 2px 3px #e6b94c88,inset 0 -5px 10px #80520b55,0 6px 15px #8c671c30}
+.card-shop-option.gold::after{width:22%;animation-duration:3.2s;background:linear-gradient(90deg,transparent,#d9a928 38%,#f4ce63 50%,#e6b94c 62%,transparent)}
+@keyframes metal-shine{0%{left:-48%;opacity:0}12%{opacity:.9}48%{opacity:.9}68%,100%{left:130%;opacity:0}}
+/* بازطراحی فلزها: سطح کاملاً صاف و صیقلی، بدون بافت خال‌خال؛ نوشته‌ها پررنگ و هم‌رنگ فلز */
+.card-shop-option.copper{
+ background-image:linear-gradient(135deg,#6f321b 0%,#a94f2a 22%,#d27a4d 42%,#8b3f22 62%,#c46b40 82%,#71351f 100%);
+ background-size:100% 100%; background-position:center;
+ color:#54230f; -webkit-text-fill-color:#54230f;
+ text-shadow:0 1px 0 #f0ad83,0 0 5px #e39a70;
+ border-color:#9c4d2b;
+ --shine-soft:#b95c32aa; --shine-strong:#e18a5c;
+}
+.card-shop-option.silver{
+ background-image:linear-gradient(135deg,#707782 0%,#aeb5bf 22%,#e1e5ea 43%,#8c949f 63%,#c5cbd3 82%,#747c87 100%);
+ background-size:100% 100%; background-position:center;
+ color:#555e69; -webkit-text-fill-color:#555e69;
+ text-shadow:0 1px 0 #fff,0 0 5px #e5e9ee;
+ border-color:#929aa5;
+ --shine-soft:#aeb8c5aa; --shine-strong:#f0f3f7;
+}
+.card-shop-option.gold{
+ background-image:linear-gradient(135deg,#79500b 0%,#b27c12 22%,#e2b83f 43%,#95640d 63%,#d7a72d 82%,#80550b 100%);
+ color:#684506; -webkit-text-fill-color:#684506;
+ text-shadow:0 1px 0 #f7dc82,0 0 6px #eac65b;
+ border-color:#b8871c;
+ --shine-soft:#c18c20aa; --shine-strong:#f2d16a;
+}
+.card-shop-option.copper::after,.card-shop-option.silver::after,.card-shop-option.gold::after{
+ background:linear-gradient(90deg,transparent,var(--shine-soft) 25%,var(--shine-strong) 50%,var(--shine-soft) 75%,transparent);
+}
+@media(prefers-reduced-motion:reduce){.card-shop-option::after{animation:none}.card-shop-option{transition:none}}
+@media(max-width:360px){.card-shop-option{min-height:76px;font-size:13px}.card-shop-option.gold{font-size:17px}}
+
+
+.card-shop-option{flex-direction:column;gap:8px;line-height:1.6}
+.card-shop-option .card-shop-name{font-size:16px;font-weight:900}
+.card-shop-option .card-shop-price{font-size:14px;font-weight:800;opacity:.98;filter:none;text-shadow:0 1px 0 #ffffff66}
+.card-shop-option.gold .card-shop-price{font-size:16px}
+
+/* بازی وصل کردن کلمات */
+.match-progress{font-size:12px;color:var(--muted);text-align:center;margin:8px 0 12px}.match-help{text-align:center;font-size:12px;line-height:1.8;margin:0 0 12px}.match-board{position:relative;display:grid;grid-template-columns:1fr 1fr;direction:rtl;gap:14px;background:#FFFCF7;border:1px solid #E8DED2;border-radius:16px;padding:12px 9px;overflow:hidden;touch-action:pan-y}.match-column{display:flex;flex-direction:column;gap:9px;min-width:0}.match-item{position:relative;min-height:48px;display:flex;align-items:center;gap:7px;padding:8px 7px;border:1px solid #D8C9B9;border-radius:12px;background:#F9F4ED;font:400 11px/1.65 Tahoma,Arial,sans-serif;overflow-wrap:anywhere;z-index:1}.match-column.words .match-item{flex-direction:row-reverse;text-align:right}.match-column.meanings .match-item{flex-direction:row;text-align:right}.match-dot{flex:0 0 17px;width:17px;height:17px;border-radius:50%;border:2px solid #B89570;background:#fff;padding:0;touch-action:none;cursor:crosshair;position:relative;z-index:3}.match-dot.connected{background:#fff;border-color:#B89570}.match-dot.used{opacity:1;cursor:crosshair}.match-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}.match-lines line{stroke:#9A9A9A;stroke-width:3;stroke-linecap:round}.match-lines line.wrong{stroke:#D94B4B;stroke-dasharray:5 4}.match-lines line.correct{stroke:#27833C}.match-next{width:100%;margin-top:13px;border:0;border-radius:13px;background:#B89570;color:white;padding:13px;font:700 13px Tahoma,Arial,sans-serif;cursor:pointer}.match-next:disabled{opacity:.4;cursor:not-allowed}.match-complete{text-align:center;padding:18px 8px;background:#FFFCF7;border-radius:15px;font-size:13px;line-height:2}
+
+
+#managed-card-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:8px}
+#managed-card-list[hidden]{display:none}
+#managed-card-list .add-card-preview{min-width:0;margin:0;font-size:11px;overflow-wrap:anywhere}
+#managed-card-list .add-card-preview.duplicate-highlight{outline:2px solid #D62828;background:#FCE6E6;animation:duplicate-pulse .7s ease 2}
+@keyframes duplicate-pulse{50%{box-shadow:0 0 0 5px #D6282833}}
+#toggle-managed-cards{width:auto;display:block;margin:10px 0 0 auto;padding:9px 12px}
+.match-dot,.match-dot.connected,.match-dot.used{background:#fff!important;border-color:#B89570!important;opacity:1!important}
+.match-nav{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.match-nav .match-next{margin-top:0}
+.match-results{display:flex;flex-direction:column;gap:8px;margin-top:12px;text-align:right}
+.match-result{background:#fff;border:1px solid #E8DED2;border-radius:12px;padding:10px;font-size:12px;line-height:1.9}
+.match-result.correct{border-right:4px solid #27833C}.match-result.wrong{border-right:4px solid #C62828}.match-result-connection{display:grid;grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr);align-items:center;gap:8px;margin-top:7px}.match-result-connection span{overflow-wrap:anywhere}.match-result-connection i{height:3px;border-radius:4px;background:#9A9A9A}.match-result.correct .match-result-connection i{background:#27833C}.match-result.wrong .match-result-connection i{background:#C62828}
+
+/* چیدمان نقطه‌های اتصال: نقطهٔ واژه در سمت چپ واژه و نقطهٔ معنی در سمت راست معنی */
+.match-column.words .match-item{direction:ltr;flex-direction:row;justify-content:flex-start;text-align:right}
+.match-column.words .match-label{direction:rtl;text-align:right;flex:1}
+.match-column.meanings .match-item{direction:ltr;flex-direction:row;justify-content:flex-start;text-align:left}
+.match-column.meanings .match-label{direction:rtl;text-align:right;flex:1}
+.match-dot[hidden]{display:none!important}
+.match-result-summary{font-weight:700;font-size:14px;background:#F2EBDD;border-radius:12px;padding:11px;margin-bottom:8px}
+.match-item.match-correct{background:#E4F4E6;border:2px solid #27833C;color:#155D27}
+.match-item.match-wrong{background:#FCE6E6;border:2px solid #C62828;color:#9D1717}
+.match-status{font-size:23px;font-weight:900;line-height:1;min-width:22px;text-align:center}
+.match-status.check-animated{color:#176B2C;animation:matchCheckPop .45s ease-out both}
+.match-status.cross-animated{color:#B51212;animation:matchCrossSpin .55s ease-out both}
+@keyframes matchCheckPop{0%{transform:scale(.3);opacity:0}65%{transform:scale(1.3);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes matchCrossSpin{0%{transform:rotate(-180deg) scale(.2);opacity:0}75%{transform:rotate(15deg) scale(1.2);opacity:1}100%{transform:rotate(0) scale(1);opacity:1}}
+
+/* خوانایی بیشتر بخش ساخت و خرید کارت */
+.add-page .add-panel h2{font-size:18px;line-height:1.7}
+.add-page .add-label{font-size:15px;font-weight:700;color:#6F5945}
+.add-page .add-help,.add-page .add-feedback{font-size:14px;line-height:2}
+.add-page .add-field,.add-page .add-select{font-size:15px;min-height:46px}
+#add-card-panel{border:2px solid #D8C4AC;margin-bottom:18px}
+#card-quota-panel{border:2px solid #C9A987;margin-top:22px;padding-top:17px}
+#card-quota-panel h2{font-size:20px}
+.access-code-box{background:#F9F3EB;border:1px solid #E3D3C0;border-radius:14px;padding:11px;margin:0 0 14px}
+#managed-card-list .add-card-preview{font-size:15px!important;padding:12px;line-height:1.9}
+#managed-card-list .add-card-preview strong{font-size:16px;line-height:1.9}
+#managed-card-list .add-card-preview span{font-size:15px;line-height:1.9}
+#toggle-managed-cards{font-size:14px;padding:11px 14px}
+
+/* پنجره‌های جداگانه ظرفیت، کد و خرید کارت */
+#card-capacity-panel,#card-access-panel,#card-quota-panel{border:2px solid #d8c4ac;border-radius:18px;margin:16px 0;padding:18px;background:#fffdf9;box-shadow:0 5px 16px #5b463018}
+#card-capacity-panel h2,#card-access-panel h2,#card-quota-panel h2{font-size:23px;font-weight:900;color:#111;margin:0 0 14px;text-align:center}
+.quota-summary-values{display:grid;gap:9px}
+.quota-summary-values .add-help{margin:0;padding:11px 13px;border-radius:11px;background:#f5eee4;color:#111;font-size:19px;font-weight:900;text-align:center}
+#card-access-panel .access-code-box{margin:0;background:#f8f2e9;border:1px solid #dfcdb8;border-radius:14px;padding:14px}
+#card-access-panel .add-label{display:block;color:#111;font-size:18px;font-weight:900;margin-bottom:9px}
+#card-access-panel .add-field{font-size:18px;color:#111;min-height:48px}
+#card-access-panel .add-btn{font-size:18px;font-weight:900;min-height:48px}
+#card-quota-panel .shop-intro{font-size:17px;color:#111;font-weight:800;text-align:center}
+#card-quota-panel .card-shop-option{font-size:19px;font-weight:900}
+
+/* نوشتهٔ کارت نامحدود درشت‌تر و پررنگ‌تر */
+#card-quota-panel .card-shop-option.gold .card-shop-name{font-size:27px;font-weight:1000;letter-spacing:.2px}
+@media(max-width:360px){#card-quota-panel .card-shop-option.gold .card-shop-name{font-size:24px}}
+</style></head>
+<body><main class="app">
+<div class="page-stage" id="page-stage"><header class="header"><h1 id="page-title">تمرین روزانه</h1></header>
+<section class="calendar" aria-label="تقویم شمسی"><div class="month"><button type="button" id="prev" aria-label="ماه قبل">‹</button><strong id="month-label"></strong><button type="button" id="next" aria-label="ماه بعد">›</button></div>
+<div class="weekdays"><span>شنبه</span><span>یکشنبه</span><span>دوشنبه</span><span>سه‌شنبه</span><span>چهارشنبه</span><span>پنجشنبه</span><span>جمعه</span></div><div class="days" id="days"></div>
+<div class="legend"><span><i class="swatch" style="background:var(--green)"></i>انجام‌شده</span><span><i class="swatch" style="background:var(--yellow)"></i>ناقص</span><span><i class="swatch" style="background:var(--red)"></i>بدون تمرین</span></div></section>
+<div class="selected-info"><span>روز انتخاب‌شده</span><strong id="selected-date"></strong></div>
+<section class="practice"><div class="daily-wallet"><div><span>امتیازهای شما</span><strong id="daily-points">۰</strong></div><div><span>کارت قابل ساخت</span><strong id="daily-card-credits">۰</strong></div><button type="button" id="spend-points-card" class="spend-points" disabled>＋ افزودن کارت با ۵ امتیاز</button></div><h2>انتخاب دسته برای تمرین روزانه</h2><div class="categories" id="categories"></div><div class="empty-categories" id="empty-categories">هنوز هیچ دسته‌ای کارت ندارد.</div><button class="start" id="start" type="button" disabled>شروع تمرین روزانه</button><p class="message" id="message">توجه کنید: شما فقط روزی می‌توانید یک بار تمرین روزانه را انجام دهید.</p></section>
+<section class="practice-page" id="practice-page"><div class="practice-top"><button class="back-btn" id="back-to-daily" type="button">→ بازگشت</button><h2 class="practice-title" id="practice-category-title">تمرین</h2></div><p class="cards-count" id="cards-count"></p><div id="practice-cards"></div></section>
+
+<section class="add-page" id="add-page">
+ <section class="add-panel">
+  <h2>ساخت دسته جدید</h2>
+  <button class="add-btn primary" id="open-new-category" type="button">＋ اضافه کردن دسته</button>
+  <div id="new-category-form" hidden>
+   <label class="add-label" for="new-category-name">نام دسته</label>
+   <input class="add-field" id="new-category-name" placeholder="نام دسته را بنویس">
+   <button class="add-btn primary" id="create-category" type="button">ساخت دسته</button>
+  </div>
+ </section>
+ <section class="add-panel">
+  <h2>انتخاب دسته ساخته‌شده</h2>
+  <select class="add-select" id="manage-category"><option value="">هنوز دسته‌ای ساخته نشده</option></select>
+  <p class="add-help" id="manage-category-info">برای افزودن کارت، یک دسته انتخاب کن.</p>
+  <button class="add-btn" id="delete-category" type="button">حذف دسته انتخاب‌شده</button>
+  <div id="delete-category-confirm" hidden>
+   <p class="add-help" id="delete-category-question"></p>
+   <div class="add-file-actions">
+    <button class="add-btn primary" id="confirm-delete-category" type="button">بله</button>
+    <button class="add-btn" id="cancel-delete-category" type="button">خیر</button>
+   </div>
+  </div>
+ </section>
+ <section class="add-panel" id="add-card-panel">
+  <h2>ساخت کارت</h2>
+  <p class="add-help">در این بخش کارت‌ها را به دسته‌های خودت اضافه و مدیریت کن.</p>
+  <label class="add-label" for="new-card-front">متن یا سؤال کارت</label>
+  <textarea class="add-field" id="new-card-front" rows="2" placeholder="متن کارت"></textarea>
+  <label class="add-label" for="new-card-back">معنی یا پاسخ کارت</label>
+  <textarea class="add-field" id="new-card-back" rows="2" placeholder="معنی یا پاسخ"></textarea>
+  <button class="add-btn primary" id="save-new-card" type="button">＋ افزودن کارت</button>
+  <button class="add-btn" id="toggle-managed-cards" type="button" aria-expanded="false">نمایش کلمات و معنی‌ها ▾</button><div id="managed-card-list" hidden></div>
+ </section>
+ <section class="add-panel">
+  <h2>دسته با فایل</h2>
+  <div class="add-file-actions">
+   <button class="add-btn" id="choose-category-file" type="button">＋ اضافه کردن دسته با فایل</button>
+   <button class="add-btn" id="export-category-file" type="button">دریافت فایل دسته انتخاب‌شده</button>
+  </div>
+  <input class="add-hidden-file" id="category-json-file" type="file" accept=".json,application/json">
+  <p class="add-feedback" id="add-feedback" aria-live="polite"></p>
+ </section>
+ <section class="add-panel quota-summary-panel" id="card-capacity-panel">
+  <h2>تعداد ساخت کارت</h2>
+  <div class="quota-summary-values">
+   <p class="add-help" id="card-quota-total">مجاز: ۳۰ کارت</p>
+   <p class="add-help" id="card-quota-used">ساخته‌شده: ۰ کارت</p>
+   <p class="add-help" id="card-quota-remaining">باقی‌مانده: ۳۰ کارت</p>
+  </div>
+ </section>
+ <section class="add-panel access-code-panel" id="card-access-panel">
+  <h2>وارد کردن کد افزایش ظرفیت</h2>
+  <div class="access-code-box">
+   <label class="add-label" for="card-access-code">کد افزایش ظرفیت</label>
+   <input class="add-field" id="card-access-code" placeholder="کد را وارد کن" autocomplete="off" dir="ltr">
+   <button class="add-btn primary" id="activate-card-code" type="button">ثبت کد</button>
+   <p class="add-feedback" id="quota-feedback" aria-live="polite"></p>
+  </div>
+ </section>
+ <section class="add-panel" id="card-quota-panel">
+  <h2>خرید کارت</h2>
+  <p class="add-help shop-intro">برای افزایش ظرفیت، بستهٔ موردنظر را انتخاب کن.</p>
+  <div class="card-shop-grid" aria-label="بسته‌های خرید کارت">
+   <button class="card-shop-option copper" data-pack="100" type="button"><span class="card-shop-name">۱۰۰ کارت اضافه</span><span class="card-shop-price">۲۰ هزار تومان</span></button>
+   <button class="card-shop-option silver" data-pack="200" type="button"><span class="card-shop-name">۲۰۰ کارت اضافه</span><span class="card-shop-price">۴۰ هزار تومان</span></button>
+   <button class="card-shop-option gold" data-pack="unlimited" type="button"><span class="card-shop-name">کارت نامحدود</span><span class="card-shop-price">۱۰۰ هزار تومان</span></button>
+  </div>
+ </section>
+</section>
+<section class="extra-page" id="extra-page">
+ <div class="extra-home" id="extra-home">
+  <button class="extra-game-card" id="open-word-puzzle" type="button">
+   <span class="extra-game-icon" aria-hidden="true">🧩</span>
+   <span class="extra-game-name">جورچین کلمات</span>
+   <span class="extra-game-desc">معنی درست هر کلمه را پیدا کن</span>
+   <span class="extra-game-arrow" aria-hidden="true">←</span>
+  </button>
+  <button class="extra-game-card" id="open-match-words" type="button">
+   <span class="extra-game-icon" aria-hidden="true">🔗</span>
+   <span class="extra-game-name">وصل کردن کلمات</span>
+   <span class="extra-game-desc">هر کلمه را به معنی درستش وصل کن</span>
+   <span class="extra-game-arrow" aria-hidden="true">←</span>
+  </button>
+  <button class="extra-game-card" id="open-reverse-puzzle" type="button">
+   <span class="extra-game-icon" aria-hidden="true">🔄</span>
+   <span class="extra-game-name">تمرین معکوس</span>
+   <span class="extra-game-desc">معنی فارسی را ببین و کلمهٔ عربی را انتخاب کن</span>
+   <span class="extra-game-arrow" aria-hidden="true">←</span>
+  </button>
+ </div>
+ <section class="word-puzzle-panel" id="word-puzzle-panel" hidden>
+  <div class="puzzle-top"><button class="back-btn" id="back-to-extra" type="button">→ بازگشت</button><strong id="puzzle-category-name">جورچین کلمات</strong></div>
+  <div id="word-puzzle-content"></div>
+ </section>
+ <section class="word-puzzle-panel" id="match-words-panel" hidden>
+  <div class="puzzle-top"><button class="back-btn" id="back-from-match" type="button">→ بازگشت</button><strong id="match-category-name">وصل کردن کلمات</strong></div>
+  <div id="match-words-content"></div>
+ </section>
+ <section class="word-puzzle-panel" id="reverse-puzzle-panel" hidden>
+  <div class="puzzle-top"><button class="back-btn" id="back-from-reverse" type="button">→ بازگشت</button><strong id="reverse-puzzle-category-name">تمرین معکوس</strong></div>
+  <div id="reverse-puzzle-content"></div>
+ </section>
+</section>
+</div></main><div class="confirm-overlay" id="daily-confirm-overlay" role="dialog" aria-modal="true" aria-labelledby="daily-confirm-text"><div class="confirm-box"><p id="daily-confirm-text"></p><div class="confirm-actions"><button type="button" class="confirm-yes" id="daily-confirm-yes">بله</button><button type="button" class="confirm-no" id="daily-confirm-no">خیر</button></div></div></div><nav class="bottom" aria-label="منوی پایین"><button class="nav" data-page="add">＋ افزودن</button><button class="nav active" data-page="daily">تمرین روزانه</button><button class="nav" data-page="extra">تمرین اضافه</button></nav>
+<script>
+// تقویم شمسی بر اساس تاریخ محلی دستگاه و با پشتیبانی از همه ماه‌ها
+const fa=n=>String(n).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
+const persianDate=new Intl.DateTimeFormat('en-u-ca-persian',{year:'numeric',month:'numeric',day:'numeric'});
+const monthNames=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+const weekdays=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'];
+function parts(date){const p={};for(const x of persianDate.formatToParts(date))if(x.type!=='literal')p[x.type]=Number(x.value);return {y:p.year,m:p.month,d:p.day}}
+function sameMonth(date,y,m){const p=parts(date);return p.y===y&&p.m===m}
+function findFirst(y,m,near){const base=new Date(near.getFullYear(),near.getMonth(),near.getDate());for(let delta=-400;delta<=400;delta++){const d=new Date(base.getFullYear(),base.getMonth(),base.getDate()+delta);const p=parts(d);if(p.y===y&&p.m===m&&p.d===1)return d}return null}
+function weekdayIndex(date){return (date.getDay()+1)%7}
+const today=new Date();const tp=parts(today);let viewYear=tp.y,viewMonth=tp.m,selectedKey=`${tp.y}-${tp.m}-${tp.d}`;let selectedDate=new Date(today.getFullYear(),today.getMonth(),today.getDate());
+// وضعیت روزها از سابقه تمرین تعیین می‌شود؛ کاربر رنگی انتخاب نمی‌کند.
+const historyKey='leitnerDailyHistory';let history={};try{history=JSON.parse(localStorage.getItem(historyKey)||'{}')||{}}catch(e){history={}}
+const dailyUsageKey='leitnerDailyUsed';let dailyUsage={};try{dailyUsage=JSON.parse(localStorage.getItem(dailyUsageKey)||'{}')||{}}catch(e){dailyUsage={}}
+// روزهای پیش از اولین نصب/ثبت سابقه خاکستری‌اند و جزو روزهای برنامه حساب نمی‌شوند.
+const installDateKey='leitnerInstallDate';let installDay=localStorage.getItem(installDateKey);if(!installDay){const recorded=[...Object.keys(history||{}),...Object.keys(dailyUsage||{})].filter(k=>/^\d{4}-\d{1,2}-\d{1,2}$/.test(k)).sort((a,b)=>a.localeCompare(b,(undefined),{numeric:true}));installDay=recorded[0]||key(tp);localStorage.setItem(installDateKey,installDay)}
+// رفع قفل آزمایشیِ نسخهٔ قبلی که پیش از نمایش درستِ تمرین ثبت شده بود؛ فقط یک‌بار و فقط اگر هیچ پاسخی ثبت نشده باشد.
+const dailyMigrationKey='leitnerDailyConfirmFix_v1';if(!localStorage.getItem(dailyMigrationKey)){const todayUsage=dailyUsage[key(tp)];if(todayUsage&&todayUsage.started&&!todayUsage.completed&&Number(todayUsage.answered||0)===0){delete dailyUsage[key(tp)];localStorage.setItem(dailyUsageKey,JSON.stringify(dailyUsage));}localStorage.setItem(dailyMigrationKey,'1');}
+const pointsStorageKey='leitnerPoints';let rewardPoints=Number(localStorage.getItem(pointsStorageKey)||0);if(!Number.isFinite(rewardPoints)||rewardPoints<0)rewardPoints=0;
+const bonusCardStorageKey='leitnerBonusCardCredits';let bonusCardCredits=Number(localStorage.getItem(bonusCardStorageKey)||0);if(!Number.isFinite(bonusCardCredits)||bonusCardCredits<0)bonusCardCredits=0;
+function savePoints(){localStorage.setItem(pointsStorageKey,String(rewardPoints));updateDailyWallet()}
+function updateDailyWallet(){const points=document.getElementById('daily-points'),credits=document.getElementById('daily-card-credits'),button=document.getElementById('spend-points-card');if(!points)return;points.textContent=fa(rewardPoints);credits.textContent=fa(Math.floor(rewardPoints/5));button.disabled=rewardPoints<5;}
+
+function scoreClassForDay(k){const rec=history[k]||{},usage=dailyUsage[k]||{};let score=Number.isFinite(Number(usage.score))?Number(usage.score):Number(rec.score);if(!Number.isFinite(score)||score<0){const total=Number(rec.total)||0,correct=Number(rec.correct)||0;score=total>0?Math.round(correct/total*20):null;}if(score===null)return '';if(score<=5)return 'score-low';if(score<=10)return 'score-ok';if(score<=17)return 'score-good';return 'score-excellent';}
+function statusFor(k,dayDate){if(k==='1405-9-16')return 'green';const rec=history[k];if(rec){if(rec.completed===true || (rec.total>0&&rec.correct>=rec.total))return 'green';if((rec.answered||rec.correct||0)>0)return 'yellow';return 'red';}const midnight=new Date(today.getFullYear(),today.getMonth(),today.getDate());return dayDate<midnight?'red':'';}
+// همهٔ دسته‌های دارای دست‌کم یک کارت قابل استفاده نمایش داده می‌شوند؛ شرط ۵ کارت هنگام شروع بررسی می‌شود.
+function loadCategories(){let raw=[];for(const storageKey of ['leitnerCategories','categories']){try{const v=JSON.parse(localStorage.getItem(storageKey)||'[]');if(Array.isArray(v)&&v.length){raw=v;break;}}catch(e){}}
+return raw.map((c,i)=>{const cards=Array.isArray(c.cards)?c.cards:(Array.isArray(c.flashcards)?c.flashcards:[]);const usable=cards.filter(card=>cardField(card,['front','question','word','term','title','prompt','text','name'])&&cardField(card,['back','answer','meaning','translation','definition','description','content']));return {name:c.name||c.title||`دسته ${i+1}`,cards:usable};}).filter(c=>c.cards.length>0);}
+let selectedCategory=null;
+function renderCategories(){const host=document.getElementById('categories'),empty=document.getElementById('empty-categories'),start=document.getElementById('start');host.innerHTML='';const list=loadCategories();empty.hidden=list.length>0;const alreadyUsed=!!dailyUsage[key(tp)];start.disabled=list.length===0;const msg=document.getElementById('message');msg.classList.remove('locked');msg.onclick=null;msg.style.cursor='';const selected=list.find(c=>c.name===selectedCategory);if(alreadyUsed){msg.textContent='تمرین امروز انجام شده. فردا دوباره می‌توانی تلاش کنی.';msg.classList.add('locked');}else if(!list.length){msg.textContent='برای تمرین روزانه، ابتدا یک دسته با حداقل ۵ کارت بسازید.';}else if(selected&&selected.cards.length<5){msg.textContent='⚠ تعداد کارت‌های این دسته کمتر از ۵ است؛ برای توضیحات کلیک کنید.';msg.classList.add('locked');msg.style.cursor='pointer';msg.onclick=()=>{msg.textContent='تعداد کارت‌های دستهٔ ساخته‌شده کمتر از ۵ است. برای شروع تمرین روزانه، تعداد کارت‌های خود را افزایش دهید.';};}else{msg.textContent='برای شروع تمرین روزانه، یک دسته با حداقل ۵ کارت انتخاب کنید.';}if(!list.length){selectedCategory=null;updateDailyWallet();return;}if(!list.some(c=>c.name===selectedCategory))selectedCategory=list[0].name;list.forEach(c=>{const b=document.createElement('button');b.type='button';b.className='category'+(c.name===selectedCategory?' active':'');b.textContent=c.name;b.addEventListener('click',()=>{selectedCategory=c.name;renderCategories();});host.appendChild(b);});updateDailyWallet();}
+// برای اتصال صفحه واقعی تمرین: پس از هر پاسخ، این تابع سابقه را ذخیره می‌کند.
+window.saveDailyPracticeResult=function(dateKey,total,answered,correct,score){const completed=total>0&&answered>=total;const calculatedScore=Number.isFinite(Number(score))?Number(score):(total>0?Math.round((correct/total)*20):0);history[dateKey]={total,answered,correct,score:calculatedScore,completed};localStorage.setItem(historyKey,JSON.stringify(history));render();};
+
+// مدیریت دسته‌ها و کارت‌ها؛ داده‌ها در حافظه محلی همین مرورگر ذخیره می‌شوند.
+const categoryStorageKey='leitnerCategories';
+const quotaStorageKey='leitnerCardQuota';
+const quotaOptions={'SAT.10':10,'SAT.20':20,'SAT.50':50,'SAT.100':100,'SAT.SAT':Infinity};
+let cardQuota=30;
+try{const saved=JSON.parse(localStorage.getItem(quotaStorageKey)||'null');if(saved&&typeof saved.limit==='number')cardQuota=saved.limit;else if(saved&&saved.unlimited)cardQuota=Infinity;}catch(e){}
+const freeQuotaMigrationKey='leitnerFreeQuota30Migration_v1';
+if(!localStorage.getItem(quotaStorageKey)){localStorage.setItem(quotaStorageKey,JSON.stringify({limit:30}));localStorage.setItem(freeQuotaMigrationKey,'1');}
+else if(!localStorage.getItem(freeQuotaMigrationKey)){if(cardQuota!==Infinity){cardQuota+=20;localStorage.setItem(quotaStorageKey,JSON.stringify({limit:cardQuota}));}localStorage.setItem(freeQuotaMigrationKey,'1');}
+let managedCategoryName='';
+function totalCreatedCards(list=getManagedCategories()){return list.reduce((sum,c)=>sum+(Array.isArray(c.cards)?c.cards.length:0),0);}
+function refreshCardQuota(){
+ const used=totalCreatedCards(),effectiveQuota=cardQuota===Infinity?Infinity:cardQuota+bonusCardCredits,remaining=effectiveQuota===Infinity?Infinity:Math.max(0,effectiveQuota-used);
+ document.getElementById('card-quota-total').textContent='مجاز: '+(effectiveQuota===Infinity?'نامحدود':fa(effectiveQuota))+' کارت';
+ document.getElementById('card-quota-used').textContent='ساخته‌شده: '+fa(used)+' کارت';
+ document.getElementById('card-quota-remaining').textContent='باقی‌مانده: '+(remaining===Infinity?'نامحدود':fa(remaining))+' کارت';
+ const blocked=remaining===0;document.getElementById('save-new-card').disabled=blocked;
+ document.getElementById('save-new-card').style.opacity=blocked?'.5':'1';
+}
+function canAddCards(count){const used=totalCreatedCards();return cardQuota===Infinity||used+count<=cardQuota+bonusCardCredits;}
+
+function getManagedCategories(){for(const k of [categoryStorageKey,'categories']){try{const v=JSON.parse(localStorage.getItem(k)||'[]');if(Array.isArray(v)&&v.length)return v;}catch(e){}}return []}
+function saveManagedCategories(list){localStorage.setItem(categoryStorageKey,JSON.stringify(list));}
+function cardText(card,keys){if(typeof card==='string')return card||'';if(!card||typeof card!=='object')return '';for(const k of keys){if(card[k]!==undefined&&card[k]!==null&&String(card[k]).trim())return String(card[k]);}return '';}
+function cleanImportedCard(card){return {front:cardText(card,['front','question','word','term','title','prompt','text','name']),back:cardText(card,['back','answer','meaning','translation','definition','description','content'])};}
+function normalizeCardPart(value){return String(value||'').normalize('NFKC').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[\u064B-\u065F\u0670]/g,'').replace(/\s+/g,' ').trim().toLocaleLowerCase('fa');}
+function findDuplicateCard(cards,front,back){const f=normalizeCardPart(front),b=normalizeCardPart(back);return (cards||[]).find(card=>{const cf=normalizeCardPart(cardText(card,['front','question','word','term','title','prompt','text','name'])),cb=normalizeCardPart(cardText(card,['back','answer','meaning','translation','definition','description','content']));return (f&&cf===f)||(b&&cb===b);})||null;}
+function getCardsArray(data){if(Array.isArray(data))return data;if(data&&Array.isArray(data.cards))return data.cards;if(data&&Array.isArray(data.flashcards))return data.flashcards;return null;}
+function refreshAddManager(){
+ const list=getManagedCategories(),select=document.getElementById('manage-category');select.innerHTML='';
+ if(!list.length){const op=document.createElement('option');op.value='';op.textContent='هنوز دسته‌ای ساخته نشده';select.append(op);managedCategoryName='';}
+ else {list.forEach(c=>{const op=document.createElement('option');op.value=c.name;op.textContent=c.name;select.append(op);});if(!list.some(c=>c.name===managedCategoryName))managedCategoryName=list[0].name;select.value=managedCategoryName;}
+ const cat=list.find(c=>c.name===managedCategoryName),info=document.getElementById('manage-category-info'),cardsHost=document.getElementById('managed-card-list');
+ const managedCount=cat?(cat.cards||[]).length:0;
+ info.textContent=cat?`${fa(managedCount)} کارت در این دسته`:'برای افزودن کارت، ابتدا یک دسته بساز یا از فایل وارد کن.';
+ const toggleManaged=document.getElementById('toggle-managed-cards');
+ if(toggleManaged){const isOpen=toggleManaged.getAttribute('aria-expanded')==='true';toggleManaged.textContent=(isOpen?'جمع کردن':'نمایش')+' کلمات و معنی‌ها ('+fa(managedCount)+' کارت) '+(isOpen?'▴':'▾');}
+ cardsHost.innerHTML='';
+ if(cat&&(cat.cards||[]).length){cat.cards.forEach((card,i)=>{const el=document.createElement('div');el.className='add-card-preview';const title=document.createElement('strong');title.textContent=fa(i+1)+' ـ '+(cardText(card,['front','question','word','term','title','prompt','text','name'])||'بدون متن');const answer=document.createElement('span');answer.textContent=cardText(card,['back','answer','meaning','translation','definition','description','content']);el.append(title,answer);cardsHost.append(el);});}
+ else if(cat){const empty=document.createElement('p');empty.className='add-help';empty.textContent='این دسته هنوز کارتی ندارد.';cardsHost.append(empty);}
+ document.getElementById('add-card-panel').style.opacity=cat?'1':'.65';
+ refreshCardQuota();renderCategories();
+}
+document.getElementById('toggle-managed-cards').addEventListener('click',()=>{const list=document.getElementById('managed-card-list'),button=document.getElementById('toggle-managed-cards');list.hidden=!list.hidden;button.setAttribute('aria-expanded',String(!list.hidden));const cat=getManagedCategories().find(c=>c.name===managedCategoryName),count=cat?(cat.cards||[]).length:0;button.textContent=(list.hidden?'نمایش':'جمع کردن')+' کلمات و معنی‌ها ('+fa(count)+' کارت) '+(list.hidden?'▾':'▴');});
+document.getElementById('open-new-category').addEventListener('click',()=>{document.getElementById('new-category-form').hidden=false;document.getElementById('new-category-name').focus();});
+document.getElementById('create-category').addEventListener('click',()=>{
+ const name=document.getElementById('new-category-name').value.trim();if(!name){alert('نام دسته را وارد کن.');return;}
+ const list=getManagedCategories();if(list.some(c=>String(c.name).trim()===name)){alert('این دسته از قبل ساخته شده است.');return;}
+ list.push({name,cards:[]});saveManagedCategories(list);managedCategoryName=name;document.getElementById('new-category-name').value='';document.getElementById('new-category-form').hidden=true;refreshAddManager();document.getElementById('add-feedback').textContent='دسته جدید ساخته شد.';
+});
+document.getElementById('manage-category').addEventListener('change',e=>{managedCategoryName=e.target.value;document.getElementById('delete-category-confirm').hidden=true;refreshAddManager();});
+document.getElementById('delete-category').addEventListener('click',()=>{
+ const cat=getManagedCategories().find(c=>c.name===managedCategoryName);
+ if(!cat){document.getElementById('add-feedback').textContent='ابتدا یک دسته انتخاب کن.';return;}
+ document.getElementById('delete-category-question').textContent=`آیا دستهٔ «${cat.name}» حذف شود؟`;
+ document.getElementById('delete-category-confirm').hidden=false;
+});
+document.getElementById('cancel-delete-category').addEventListener('click',()=>{document.getElementById('delete-category-confirm').hidden=true;});
+document.getElementById('confirm-delete-category').addEventListener('click',()=>{
+ const list=getManagedCategories().filter(c=>c.name!==managedCategoryName);
+ saveManagedCategories(list);managedCategoryName=list.length?list[0].name:'';
+ document.getElementById('delete-category-confirm').hidden=true;
+ refreshAddManager();document.getElementById('add-feedback').textContent='دسته انتخاب‌شده حذف شد.';
+});
+document.getElementById('save-new-card').addEventListener('click',()=>{
+ const front=document.getElementById('new-card-front').value.trim(),back=document.getElementById('new-card-back').value.trim();if(!managedCategoryName){alert('ابتدا یک دسته انتخاب یا ایجاد کن.');return;}if(!front||!back){alert('متن کارت و معنی یا پاسخ آن را وارد کن.');return;}
+ const list=getManagedCategories(),cat=list.find(c=>c.name===managedCategoryName);if(!cat)return;if(!Array.isArray(cat.cards))cat.cards=[];
+ const duplicate=findDuplicateCard(cat.cards,front,back);if(duplicate){const duplicateFront=cardText(duplicate,['front','question','word','term','title','prompt','text','name']),duplicateBack=cardText(duplicate,['back','answer','meaning','translation','definition','description','content']);alert('کلمه یا معنی تکراری است؛ این کارت از قبل در همین دسته وجود دارد و دوباره اضافه نمی‌شود.');document.getElementById('add-feedback').textContent='کارت تکراری پیدا شد؛ کارت قبلی مشخص شد.';const listHost=document.getElementById('managed-card-list');listHost.hidden=false;document.getElementById('toggle-managed-cards').setAttribute('aria-expanded','true');refreshAddManager();document.getElementById('toggle-managed-cards').textContent='جمع کردن کلمات و معنی‌ها ('+fa(cat.cards.length)+' کارت) ▴';const previews=[...listHost.querySelectorAll('.add-card-preview')];const match=previews.find(el=>el.textContent.includes(duplicateFront)&&el.textContent.includes(duplicateBack));if(match){match.classList.add('duplicate-highlight');match.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>match.classList.remove('duplicate-highlight'),1600);}return;}
+ if(!canAddCards(1)){document.getElementById('quota-feedback').textContent='ظرفیت ساخت کارت تمام شده است؛ برای افزایش ظرفیت کد وارد کن.';return;}cat.cards.push({front,back});saveManagedCategories(list);document.getElementById('new-card-front').value='';document.getElementById('new-card-back').value='';refreshAddManager();document.getElementById('add-feedback').textContent='کارت به دسته انتخاب‌شده اضافه شد.';
+});
+function readJsonFile(file,onSuccess){const reader=new FileReader();reader.onload=()=>{try{onSuccess(JSON.parse(reader.result));}catch(err){document.getElementById('add-feedback').textContent='فایل JSON معتبر نیست.';}};reader.onerror=()=>document.getElementById('add-feedback').textContent='خواندن فایل با خطا روبه‌رو شد.';reader.readAsText(file,'utf-8');}
+document.getElementById('choose-category-file').addEventListener('click',()=>document.getElementById('category-json-file').click());
+document.getElementById('category-json-file').addEventListener('change',e=>{const file=e.target.files[0];if(!file)return;readJsonFile(file,data=>{const cards=getCardsArray(data),name=String((data&& (data.categoryName||data.name||data.category))||file.name.replace(/\.json$/i,'')).trim();if(!cards||!name){document.getElementById('add-feedback').textContent='فایل باید نام دسته و آرایه cards داشته باشد.';return;}const list=getManagedCategories(),existing=list.find(c=>c.name===name),clean=cards.map(cleanImportedCard).filter(c=>c.front&&c.back),target=existing?(existing.cards||[]):[],accepted=[],skipped=[];for(const card of clean){if(findDuplicateCard([...target,...accepted],card.front,card.back))skipped.push(card);else accepted.push(card);}if(!canAddCards(accepted.length)){document.getElementById('quota-feedback').textContent='این فایل از ظرفیت باقی‌مانده بیشتر کارت دارد؛ ابتدا ظرفیت را افزایش بده.';return;}if(existing){existing.cards=[...target,...accepted];}else list.push({name,cards:accepted});saveManagedCategories(list);managedCategoryName=name;refreshAddManager();document.getElementById('add-feedback').textContent=fa(accepted.length)+' کارت اضافه شد؛ '+fa(skipped.length)+' کارت تکراری به دلیل تکرار کلمه یا معنی نادیده گرفته شد.';if(skipped.length)alert(fa(skipped.length)+' کارت تکراری بود؛ کلمه یا معنی تکراری در یک دسته پذیرفته نمی‌شود.');});e.target.value='';});
+document.getElementById('activate-card-code').addEventListener('click',()=>{
+ const input=document.getElementById('card-access-code'),code=input.value.trim().toUpperCase(),limit=quotaOptions[code];
+ if(limit===undefined){document.getElementById('quota-feedback').textContent='کد واردشده معتبر نیست.';return;}
+ // ظرفیت کد به ظرفیت فعلی اضافه می‌شود، نه اینکه جایگزین آن شود.
+ cardQuota=(cardQuota===Infinity||limit===Infinity)?Infinity:cardQuota+limit;
+ localStorage.setItem(quotaStorageKey,JSON.stringify(cardQuota===Infinity?{unlimited:true}:{limit:cardQuota}));
+ input.value='';document.getElementById('quota-feedback').textContent='ظرفیت کد با موفقیت به ظرفیت قبلی اضافه شد.';refreshCardQuota();
+});
+document.querySelectorAll('.card-shop-option').forEach(button=>button.addEventListener('click',()=>{
+ const pack=button.dataset.pack;
+ const label=pack==='unlimited'?'کارت نامحدود':fa(Number(pack))+' کارت اضافه';
+ document.getElementById('quota-feedback').textContent='بستهٔ «'+label+'» انتخاب شد؛ پرداخت کافه‌بازار در نسخهٔ اندروید وصل می‌شود.';
+}));
+document.getElementById('export-category-file').addEventListener('click',()=>{const cat=getManagedCategories().find(c=>c.name===managedCategoryName);if(!cat){document.getElementById('add-feedback').textContent='ابتدا دسته موردنظر را انتخاب کن.';return;}const data={categoryName:cat.name,cards:cat.cards||[]},blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=cat.name.replace(/[^\w\u0600-\u06FF-]+/g,'_')+'.json';document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);document.getElementById('add-feedback').textContent='فایل دسته آماده شد.';});
+const daysEl=document.getElementById('days');
+function key(p){return `${p.y}-${p.m}-${p.d}`}
+function render(){document.getElementById('month-label').textContent=monthNames[viewMonth-1]+' '+fa(viewYear);daysEl.innerHTML='';const first=findFirst(viewYear,viewMonth,selectedDate)||findFirst(viewYear,viewMonth,today);if(!first)return;for(let i=0;i<weekdayIndex(first);i++){const blank=document.createElement('div');blank.className='blank';daysEl.appendChild(blank)}
+let cursor=new Date(first.getFullYear(),first.getMonth(),first.getDate());while(sameMonth(cursor,viewYear,viewMonth)){const clickedDate=new Date(cursor.getFullYear(),cursor.getMonth(),cursor.getDate()),p=parts(clickedDate),k=key(p),b=document.createElement('button');b.type='button';b.className='day';b.dataset.key=k;if(k===key(tp))b.classList.add('today');const beforeInstall=k.localeCompare(installDay,undefined,{numeric:true})<0;if(beforeInstall){b.classList.add('before-install');b.disabled=true;}if(k===selectedKey)b.classList.add('selected');const autoStatus=beforeInstall?null:statusFor(k,clickedDate);if(autoStatus){b.classList.add(autoStatus);if(autoStatus==='green'||autoStatus==='yellow'){const scoreClass=scoreClassForDay(k);if(scoreClass)b.classList.add(scoreClass);}if(autoStatus==='green'||autoStatus==='red'){const mark=document.createElement('span');mark.className='day-mark';mark.setAttribute('aria-hidden','true');mark.textContent=autoStatus==='green'?'✓':'×';b.appendChild(mark);}}const number=document.createElement('span');number.className='day-number';number.textContent=fa(p.d);b.insertBefore(number,b.firstChild);if(!beforeInstall)b.addEventListener('click',()=>{selectedKey=k;selectedDate=new Date(clickedDate.getFullYear(),clickedDate.getMonth(),clickedDate.getDate());updateSelected();render()});daysEl.appendChild(b);cursor.setDate(cursor.getDate()+1)}updateSelected()}
+function updateSelected(){const p=parts(selectedDate);document.getElementById('selected-date').textContent=fa(p.d)+' '+monthNames[p.m-1]+'، '+weekdays[weekdayIndex(selectedDate)]}
+function moveMonth(delta){viewMonth+=delta;if(viewMonth<1){viewMonth=12;viewYear--}if(viewMonth>12){viewMonth=1;viewYear++}render()}
+document.getElementById('prev').addEventListener('click',()=>moveMonth(-1));document.getElementById('next').addEventListener('click',()=>moveMonth(1));
+function cardField(card,keys){if(card==null)return '';if(typeof card==='string')return card;for(const k of keys){if(card[k]!==undefined&&card[k]!==null&&String(card[k]).trim()!=='')return String(card[k]);}return '';}
+let practiceDeck=[],practiceIndex=0,practiceCorrect=0,practiceAnswered=0,practiceFlipped=false;
+function shuffleCards(cards){const shuffled=cards.slice();for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}return shuffled;}
+// زمان‌سنج و ثبت بهترین زمان هر تمرین برای هر دسته
+let speedTimer={mode:null,category:null,startAt:0,interval:null,elapsed:0,host:null,finished:false};
+function formatSpeed(ms){const sec=Math.floor(ms/1000),m=Math.floor(sec/60),r=sec%60;return fa(String(m).padStart(2,'0')+':'+String(r).padStart(2,'0'));}
+function speedBestKey(mode,category){return 'practice_speed_best_v1_'+mode+'_'+encodeURIComponent(category||'همه');}
+function readSpeedBest(mode,category){const n=Number(localStorage.getItem(speedBestKey(mode,category)));return Number.isFinite(n)&&n>0?n:null;}
+function mountSpeedTimer(host,mode,category){if(speedTimer.interval)clearInterval(speedTimer.interval);speedTimer.host=host;speedTimer.mode=mode;speedTimer.category=category;const box=document.createElement('div');box.className='speed-timer';box.innerHTML='<div class="timer-side"><span class="timer-caption">زمان این دور</span><strong class="timer-current">۰۰:۰۰</strong></div><i class="timer-divider"></i><div class="timer-side"><span class="timer-caption">بهترین زمان</span><strong class="timer-best">--:--</strong></div>';host.append(box);const current=box.querySelector('.timer-current'),bestEl=box.querySelector('.timer-best');const best=readSpeedBest(mode,category);bestEl.textContent=best?formatSpeed(best):'ثبت نشده';const tick=()=>{const elapsed=speedTimer.finished?speedTimer.elapsed:Math.max(0,performance.now()-speedTimer.startAt);current.textContent=formatSpeed(elapsed);};tick();if(!speedTimer.finished)speedTimer.interval=window.setInterval(tick,100);}
+function startSpeedTimer(mode,category){if(speedTimer.interval)clearInterval(speedTimer.interval);speedTimer={mode,category,startAt:performance.now(),interval:null,elapsed:0,host:null,finished:false};}
+function finishSpeedTimer(){if(!speedTimer.mode||speedTimer.finished)return null;speedTimer.elapsed=Math.max(0,performance.now()-speedTimer.startAt);speedTimer.finished=true;if(speedTimer.interval)clearInterval(speedTimer.interval);speedTimer.interval=null;const previous=readSpeedBest(speedTimer.mode,speedTimer.category),isRecord=!previous||speedTimer.elapsed<previous;if(isRecord)localStorage.setItem(speedBestKey(speedTimer.mode,speedTimer.category),String(Math.round(speedTimer.elapsed)));return {elapsed:speedTimer.elapsed,best:isRecord?speedTimer.elapsed:previous,isRecord};}
+function stopSpeedTimer(){if(speedTimer.interval)clearInterval(speedTimer.interval);speedTimer.interval=null;speedTimer.mode=null;speedTimer.finished=true;}
+function appendSpeedRecord(host,result){if(!result)return;const note=document.createElement('div');note.className='speed-record';note.textContent=result.isRecord?'🏆 رکورد جدید! بهترین زمانت را ثبت کردی: '+formatSpeed(result.best):'بهترین زمان: '+formatSpeed(result.best)+' | زمان این دور: '+formatSpeed(result.elapsed);host.append(note);}
+// یک نمرهٔ تشویقی روزانه؛ فقط با پاسخ‌دادنِ درست به همهٔ کارت‌ها و رعایت زمان مجاز.
+function claimSpeedBonus(mode,cardCount,result,allCorrect){const secondsPerCard=mode==='match'?6:3;if(!result||!['daily','puzzle','reverse','match'].includes(mode)||!cardCount||!allCorrect||result.elapsed>cardCount*secondsPerCard*1000)return 0;const bonusKey='practice_speed_bonus_v2_'+key(tp)+'_'+mode;if(localStorage.getItem(bonusKey))return 0;localStorage.setItem(bonusKey,'1');return 1;}
+
+
+function askDailyConfirmation(message,onYes){const overlay=document.getElementById('daily-confirm-overlay');document.getElementById('daily-confirm-text').textContent=message;overlay.classList.add('show');const yes=document.getElementById('daily-confirm-yes'),no=document.getElementById('daily-confirm-no');const close=()=>{overlay.classList.remove('show');yes.removeEventListener('click',accept);no.removeEventListener('click',cancel);};const accept=()=>{close();onYes();};const cancel=()=>close();yes.addEventListener('click',accept);no.addEventListener('click',cancel);}
+function setPracticeNavLocked(locked){document.querySelectorAll('.bottom .nav').forEach(btn=>{btn.disabled=locked;btn.classList.toggle('nav-locked',locked);btn.setAttribute('aria-disabled',locked?'true':'false');});}
+function showPracticePage(){
+ const category=loadCategories().find(c=>c.name===selectedCategory);if(!category||category.cards.length<5){const msg=document.getElementById('message');msg.textContent='تعداد کارت‌های دستهٔ ساخته‌شده کمتر از ۵ است. برای شروع تمرین روزانه، تعداد کارت‌های خود را افزایش دهید.';msg.classList.add('locked');return;}
+ const todayKey=key(tp);if(dailyUsage[todayKey]){const msg=document.getElementById('message');msg.textContent='تمرین امروز انجام شده. فردا دوباره می‌توانی تلاش کنی.';msg.classList.add('locked');return;}
+ askDailyConfirmation('آیا می‌خواهید تمرین روزانه شروع شود؟',()=>startDailyPractice(category,todayKey));
+}
+function startDailyPractice(category,todayKey){
+ if(dailyUsage[todayKey]){renderCategories();return;}
+ dailyUsage[todayKey]={started:true,answered:0,completed:false};localStorage.setItem(dailyUsageKey,JSON.stringify(dailyUsage));renderCategories();
+ document.querySelector('.calendar').style.display='none';document.querySelector('.selected-info').style.display='none';document.querySelector('.practice').style.display='none';
+ document.getElementById('practice-page').classList.add('show');setPracticeNavLocked(true);document.getElementById('practice-category-title').textContent=category.name;
+ practiceDeck=shuffleCards(category.cards.filter(card=>cardField(card,['front','question','word','term','title','prompt','text','name'])&&cardField(card,['back','answer','meaning','translation','definition','description','content'])));practiceIndex=0;practiceCorrect=0;practiceAnswered=0;practiceFlipped=false;startSpeedTimer('daily',category.name);
+ document.getElementById('cards-count').textContent=fa(practiceDeck.length)+' کارت در این دسته';
+ document.getElementById('page-title').textContent='کارت‌های تمرین';document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page==='daily'));
+ renderPracticeCard();window.scrollTo(0,0);
+}
+function renderPracticeCard(){
+ const host=document.getElementById('practice-cards');host.innerHTML='';mountSpeedTimer(host,'daily',document.getElementById('practice-category-title').textContent);
+ if(practiceIndex>=practiceDeck.length){
+  const speedResult=finishSpeedTimer();
+  const finish=document.createElement('div');finish.className='practice-finish';
+  const title=document.createElement('strong');title.textContent='آفرین! تمرین تمام شد';
+  const stats=document.createElement('p');stats.textContent=`تعداد کارت‌ها: ${fa(practiceDeck.length)} | پاسخ درست: ${fa(practiceCorrect)} | پاسخ نادرست: ${fa(practiceAnswered-practiceCorrect)}`;
+  const back=document.createElement('button');back.className='show-answer-btn';back.type='button';back.textContent='بازگشت به تقویم';back.addEventListener('click',backToDaily);
+  finish.append(title,stats,back);host.append(finish);
+  const baseScore=Math.round((practiceCorrect/practiceDeck.length)*20),speedBonus=claimSpeedBonus('daily',practiceDeck.length,speedResult,practiceCorrect===practiceDeck.length),score=Math.min(20,baseScore+speedBonus);window.saveDailyPracticeResult(key(tp),practiceDeck.length,practiceAnswered,practiceCorrect,score);const earned=score>=18?3:score>=11?2:score>=6?1:0;const usage=dailyUsage[key(tp)]||{};if(!usage.completed){usage.completed=true;usage.answered=practiceAnswered;usage.correct=practiceCorrect;usage.score=score;usage.earned=earned;dailyUsage[key(tp)]=usage;localStorage.setItem(dailyUsageKey,JSON.stringify(dailyUsage));if(earned){rewardPoints+=earned;savePoints();}}const reward=document.createElement('p');reward.textContent=`نمره: ${fa(score)} از ۲۰${speedBonus?' (با ۱ نمرهٔ تشویقی سرعت)':''} | امتیاز دریافت‌شده: ${fa(earned)}`;finish.append(reward);appendSpeedRecord(host,speedResult);document.getElementById('cards-count').textContent='تمرین این دسته به پایان رسید';renderCategories();return;
+ }
+ practiceFlipped=false;
+ const card=practiceDeck[practiceIndex],front=cardField(card,['front','question','word','term','title','prompt','text','name']);
+ const correctMeaning=cardField(card,['back','answer','meaning','translation','definition','description','content']);
+ document.getElementById('cards-count').textContent=`سؤال ${fa(practiceIndex+1)} از ${fa(practiceDeck.length)}`;
+ const question=document.createElement('div');question.className='practice-question';question.textContent=front;host.append(question);
+ const pool=practiceDeck.filter((item,index)=>index!==practiceIndex).map(item=>cardField(item,['back','answer','meaning','translation','definition','description','content'])).filter((meaning,index,arr)=>meaning&&meaning!==correctMeaning&&arr.indexOf(meaning)===index);
+ const choices=shuffleCards([correctMeaning,...shuffleCards(pool).slice(0,3)]);
+ const options=document.createElement('div');options.className='practice-options';
+ choices.forEach(meaning=>{const option=document.createElement('button');option.type='button';option.className='practice-option';option.textContent=meaning;option.addEventListener('click',()=>{if(options.dataset.answered)return;options.dataset.answered='1';const right=meaning===correctMeaning;if(right)practiceCorrect++;practiceAnswered++;options.querySelectorAll('button').forEach(btn=>{btn.disabled=true;btn.style.opacity='1';if(btn.textContent===correctMeaning){btn.style.background='#DFF7E1';btn.style.borderColor='#65B96B';}else if(btn===option&&!right){btn.style.background='#FFE1E1';btn.style.borderColor='#D94B4B';}});const feedback=document.createElement('p');feedback.style.cssText='text-align:center;font-weight:700;color:'+(right?'#287A35':'#C62828');feedback.textContent=right?'آفرین! پاسخ درست است.':'پاسخ درست: '+correctMeaning;host.append(feedback);window.setTimeout(()=>{host.classList.remove('practice-cards-in');host.classList.add('practice-cards-out');window.setTimeout(()=>{practiceIndex++;host.classList.remove('practice-cards-out');renderPracticeCard();host.classList.add('practice-cards-in');window.setTimeout(()=>host.classList.remove('practice-cards-in'),320);},240);},850);});options.append(option);});host.append(options);
+}
+function extraScoreMessage(score){
+ if(score<=5)return 'خوب نبود، دوباره تلاش کن تا نمره‌ات بهتر شود.';
+ if(score<=9)return 'قابل قبول.';
+ if(score<=17)return 'خوب بود.';
+ return 'عالی بود، احسنت!';
+}
+
+function backToDaily(){const todayKey=key(tp),usage=dailyUsage[todayKey]||{};const isPracticeOpen=document.getElementById('practice-page').classList.contains('show');const finishExit=()=>{if(!usage.completed)stopSpeedTimer();if(usage.started&&!usage.completed){usage.answered=practiceAnswered;usage.correct=practiceCorrect;usage.completed=false;dailyUsage[todayKey]=usage;localStorage.setItem(dailyUsageKey,JSON.stringify(dailyUsage));window.saveDailyPracticeResult(todayKey,practiceDeck.length,practiceAnswered,practiceCorrect,Math.round((practiceCorrect/Math.max(1,practiceDeck.length))*20));}document.getElementById('practice-page').classList.remove('show');setPracticeNavLocked(false);document.querySelector('.calendar').style.display='';document.querySelector('.selected-info').style.display='';document.querySelector('.practice').style.display='';document.getElementById('page-title').textContent='تمرین روزانه';renderCategories();window.scrollTo(0,0);};if(isPracticeOpen&&!usage.completed){askDailyConfirmation('آیا می‌خواهید از تمرین روزانه خارج شوید؟ شما دیگر امروز نمی‌توانید تمرین کنید.',finishExit);return;}finishExit();}
+document.getElementById('start').addEventListener('click',showPracticePage);
+document.getElementById('spend-points-card').addEventListener('click',()=>{if(rewardPoints<5)return;rewardPoints-=5;bonusCardCredits++;localStorage.setItem(bonusCardStorageKey,String(bonusCardCredits));savePoints();refreshCardQuota();showAppPage('add');});
+document.getElementById('back-to-daily').addEventListener('click',backToDaily);
+
+// جورچین کلمات: فقط از کارت‌های دستهٔ انتخاب‌شده استفاده می‌کند و امتیاز جایزه ندارد.
+let puzzleDeck=[],puzzleIndex=0,puzzleCorrect=0,puzzleLocked=false;
+function beginWordPuzzle(){
+ const category=loadCategories().find(c=>c.name===selectedCategory);
+ const panel=document.getElementById('word-puzzle-panel'),host=document.getElementById('word-puzzle-content');
+ document.getElementById('extra-home').hidden=true;document.getElementById('extra-home').classList.remove('rise-in');document.getElementById('open-word-puzzle').classList.remove('rise-in');panel.hidden=false;panel.classList.remove('drop-in');void panel.offsetWidth;panel.classList.add('drop-in');
+ if(!category||!category.cards.length){document.getElementById('puzzle-category-name').textContent='جورچین کلمات';host.innerHTML='<div class="no-cards">ابتدا در صفحهٔ تمرین روزانه یک دستهٔ دارای کارت انتخاب کن.</div>';return;}
+ puzzleDeck=shuffleCards(category.cards).map(card=>({word:cardField(card,['front','question','word','term','title','prompt','text','name']),meaning:cardField(card,['back','answer','meaning','translation','definition','description','content'])})).filter(x=>x.word&&x.meaning);
+ puzzleIndex=0;puzzleCorrect=0;puzzleLocked=false;startSpeedTimer('puzzle',category.name);document.getElementById('puzzle-category-name').textContent=category.name;
+ if(!puzzleDeck.length){host.innerHTML='<div class="no-cards">این دسته کارتِ دارای کلمه و معنی ندارد.</div>';return;}
+ renderWordPuzzle();window.scrollTo(0,0);
+}
+function renderWordPuzzle(){
+ const host=document.getElementById('word-puzzle-content');host.innerHTML='';mountSpeedTimer(host,'puzzle',document.getElementById('puzzle-category-name').textContent.replace(/ ـ جورچین کلمات$/,''));puzzleLocked=false;
+ if(puzzleIndex>=puzzleDeck.length){
+  const speedResult=finishSpeedTimer();
+  const baseScore=Math.round((puzzleCorrect/puzzleDeck.length)*20),speedBonus=claimSpeedBonus('puzzle',puzzleDeck.length,speedResult,puzzleCorrect===puzzleDeck.length),score=Math.min(20,baseScore+speedBonus),finish=document.createElement('div');finish.className='puzzle-finish';
+  const title=document.createElement('strong');title.textContent='جورچین کلمات تمام شد!';
+  const mark=document.createElement('div');mark.className='puzzle-score';mark.textContent=fa(score)+' از ۲۰';
+  const details=document.createElement('p');details.textContent=`پاسخ درست: ${fa(puzzleCorrect)} از ${fa(puzzleDeck.length)} کلمه${speedBonus?' | ۱ نمرهٔ تشویقی سرعت دریافت کردی!':''}`;
+  const again=document.createElement('button');again.className='puzzle-again';again.type='button';again.textContent='تمرین دوباره';again.addEventListener('click',beginWordPuzzle);
+  const comment=document.createElement('p');comment.className='extra-score-comment';comment.textContent=extraScoreMessage(score);finish.append(title,mark,details,comment,again);host.append(finish);appendSpeedRecord(host,speedResult);return;
+ }
+ const current=puzzleDeck[puzzleIndex],progress=document.createElement('div');progress.className='puzzle-progress';progress.textContent=`کلمهٔ ${fa(puzzleIndex+1)} از ${fa(puzzleDeck.length)}`;
+ const word=document.createElement('div');word.className='puzzle-word';word.textContent=current.word;
+ const prompt=document.createElement('p');prompt.className='puzzle-instruction';prompt.textContent='معنی درست این کلمه را انتخاب کن';
+ const options=document.createElement('div');options.className='puzzle-options';
+ const distractors=shuffleCards(puzzleDeck.filter((x,i)=>i!==puzzleIndex&&x.meaning!==current.meaning)).slice(0,3).map(x=>x.meaning);
+ const choices=shuffleCards([current.meaning,...distractors]);
+ choices.forEach(value=>{const b=document.createElement('button');b.type='button';b.className='puzzle-option';b.textContent=value;b.addEventListener('click',()=>{
+  if(puzzleLocked)return;puzzleLocked=true;
+  if(value===current.meaning){b.classList.add('correct');puzzleCorrect++;feedback.textContent='آفرین! پاسخ درست بود.';feedback.style.color='#267A35';}
+  else{b.classList.add('wrong');feedback.textContent='پاسخ درست نبود!';feedback.style.color='#C62828';[...options.children].forEach(opt=>{if(opt.textContent===current.meaning)opt.classList.add('reveal-correct');});}
+  [...options.children].forEach(opt=>opt.disabled=true);
+  window.setTimeout(()=>{host.classList.remove('question-slide-in');host.classList.add('question-slide-out');window.setTimeout(()=>{puzzleIndex++;host.classList.remove('question-slide-out');renderWordPuzzle();host.classList.add('question-slide-in');window.setTimeout(()=>host.classList.remove('question-slide-in'),340);},280);},650);
+ });options.append(b);});
+ const feedback=document.createElement('div');feedback.className='puzzle-feedback';
+ host.append(progress,word,prompt,options,feedback);
+}
+
+document.getElementById('open-word-puzzle').addEventListener('click',beginWordPuzzle);
+
+// تمرین معکوس: نمایش معنی فارسی و انتخاب واژهٔ اصلی (مثلاً عربی).
+let reverseDeck=[],reverseIndex=0,reverseCorrect=0,reverseLocked=false;
+function beginReversePuzzle(){
+ const category=loadCategories().find(c=>c.name===selectedCategory);
+ const home=document.getElementById('extra-home'),panel=document.getElementById('reverse-puzzle-panel'),host=document.getElementById('reverse-puzzle-content');
+ home.hidden=true;home.classList.remove('rise-in');document.getElementById('open-reverse-puzzle').classList.remove('rise-in');
+ panel.hidden=false;panel.classList.remove('drop-in','lift-out');void panel.offsetWidth;panel.classList.add('drop-in');
+ document.getElementById('reverse-puzzle-category-name').textContent=category?category.name+' ـ تمرین معکوس':'تمرین معکوس';
+ if(!category||!category.cards.length){host.innerHTML='<div class="no-cards">ابتدا در صفحهٔ تمرین روزانه یک دستهٔ دارای کارت انتخاب کن.</div>';return;}
+ reverseDeck=shuffleCards(category.cards).map(card=>({word:cardField(card,['front','question','word','term','title','prompt','text','name']),meaning:cardField(card,['back','answer','meaning','translation','definition','description','content'])})).filter(x=>x.word&&x.meaning);
+ reverseIndex=0;reverseCorrect=0;reverseLocked=false;startSpeedTimer('reverse',category.name);
+ if(!reverseDeck.length){host.innerHTML='<div class="no-cards">این دسته کارتِ دارای کلمه و معنی ندارد.</div>';return;}
+ renderReversePuzzle();window.scrollTo(0,0);
+}
+function renderReversePuzzle(){
+ const host=document.getElementById('reverse-puzzle-content');host.innerHTML='';mountSpeedTimer(host,'reverse',document.getElementById('reverse-puzzle-category-name').textContent.replace(/ ـ تمرین معکوس$/,''));reverseLocked=false;
+ if(reverseIndex>=reverseDeck.length){
+  const speedResult=finishSpeedTimer();
+  const baseScore=Math.round((reverseCorrect/reverseDeck.length)*20),speedBonus=claimSpeedBonus('reverse',reverseDeck.length,speedResult,reverseCorrect===reverseDeck.length),score=Math.min(20,baseScore+speedBonus),finish=document.createElement('div');finish.className='puzzle-finish';
+  const title=document.createElement('strong');title.textContent='تمرین معکوس تمام شد!';
+  const mark=document.createElement('div');mark.className='puzzle-score';mark.textContent=fa(score)+' از ۲۰';
+  const details=document.createElement('p');details.textContent=`پاسخ درست: ${fa(reverseCorrect)} از ${fa(reverseDeck.length)} کلمه${speedBonus?' | ۱ نمرهٔ تشویقی سرعت دریافت کردی!':''}`;
+  const again=document.createElement('button');again.className='puzzle-again';again.type='button';again.textContent='تمرین دوباره';again.addEventListener('click',beginReversePuzzle);
+  const comment=document.createElement('p');comment.className='extra-score-comment';comment.textContent=extraScoreMessage(score);finish.append(title,mark,details,comment,again);host.append(finish);appendSpeedRecord(host,speedResult);return;
+ }
+ const current=reverseDeck[reverseIndex],progress=document.createElement('div');progress.className='puzzle-progress';progress.textContent=`سؤال ${fa(reverseIndex+1)} از ${fa(reverseDeck.length)}`;
+ const word=document.createElement('div');word.className='puzzle-word';word.textContent=current.meaning;
+ const prompt=document.createElement('p');prompt.className='puzzle-instruction';prompt.textContent='کلمهٔ عربیِ این معنی را انتخاب کن';
+ const options=document.createElement('div');options.className='puzzle-options';
+ const distractors=shuffleCards(reverseDeck.filter((x,i)=>i!==reverseIndex&&x.word!==current.word)).slice(0,3).map(x=>x.word);
+ const choices=shuffleCards([current.word,...distractors]);
+ choices.forEach(value=>{const b=document.createElement('button');b.type='button';b.className='puzzle-option';b.textContent=value;b.addEventListener('click',()=>{
+  if(reverseLocked)return;reverseLocked=true;
+  if(value===current.word){b.classList.add('correct');reverseCorrect++;feedback.textContent='آفرین! پاسخ درست بود.';feedback.style.color='#267A35';}
+  else{b.classList.add('wrong');feedback.textContent='پاسخ درست نبود!';feedback.style.color='#C62828';[...options.children].forEach(opt=>{if(opt.textContent===current.word)opt.classList.add('reveal-correct');});}
+  [...options.children].forEach(opt=>opt.disabled=true);
+  window.setTimeout(()=>{host.classList.remove('question-slide-in');host.classList.add('question-slide-out');window.setTimeout(()=>{reverseIndex++;host.classList.remove('question-slide-out');renderReversePuzzle();host.classList.add('question-slide-in');window.setTimeout(()=>host.classList.remove('question-slide-in'),340);},280);},650);
+ });options.append(b);});
+ const feedback=document.createElement('div');feedback.className='puzzle-feedback';host.append(progress,word,prompt,options,feedback);
+}
+document.getElementById('open-reverse-puzzle').addEventListener('click',beginReversePuzzle);
+document.getElementById('back-from-reverse').addEventListener('click',()=>{
+ if(reverseIndex<reverseDeck.length)stopSpeedTimer();
+ const panel=document.getElementById('reverse-puzzle-panel');panel.classList.remove('drop-in','lift-out');void panel.offsetWidth;panel.classList.add('lift-out');
+ const finish=()=>{if(panel.hidden)return;panel.hidden=true;panel.classList.remove('lift-out');const home=document.getElementById('extra-home');home.hidden=false;home.classList.remove('rise-in');void home.offsetWidth;home.classList.add('rise-in');window.scrollTo(0,0);};
+ panel.addEventListener('animationend',finish,{once:true});window.setTimeout(()=>{if(!panel.hidden)finish();},550);
+});
+
+
+// وصل کردن کلمات: پاسخ‌ها تا پایان همهٔ صفحه‌ها پنهان می‌مانند.
+let matchDeck=[],matchPage=0,matchAnswers={},matchDrag=null,matchFinished=false,matchSpeedBonus=0;
+function beginMatchWords(){
+ const category=loadCategories().find(c=>c.name===selectedCategory);
+ const home=document.getElementById('extra-home'),panel=document.getElementById('match-words-panel'),host=document.getElementById('match-words-content');
+ home.hidden=true;document.getElementById('open-match-words').classList.remove('rise-in');panel.hidden=false;panel.classList.remove('drop-in');void panel.offsetWidth;panel.classList.add('drop-in');
+ document.getElementById('match-category-name').textContent=category?category.name+' ـ وصل کردن کلمات':'وصل کردن کلمات';
+ matchDeck=category&&category.cards?category.cards.map(card=>({word:cardField(card,['front','question','word','term','title','prompt','text','name']),meaning:cardField(card,['back','answer','meaning','translation','definition','description','content'])})).filter(x=>x.word&&x.meaning).map((card,index)=>({...card,id:index})):[];
+ matchDeck=shuffleCards(matchDeck);matchPage=0;matchAnswers={};matchFinished=false;matchSpeedBonus=0;if(matchDeck.length)startSpeedTimer('match',category.name);
+ if(!matchDeck.length){host.innerHTML='<div class="no-cards">ابتدا در صفحهٔ تمرین روزانه یک دستهٔ دارای کلمه و معنی انتخاب کن.</div>';return;}
+ renderMatchPage();window.scrollTo(0,0);
+}
+function changeMatchPage(nextPage){
+ const host=document.getElementById('match-words-content');if(!host||host.classList.contains('match-page-out-left'))return;
+ host.classList.remove('match-page-in-right');host.classList.add('match-page-out-left');
+ window.setTimeout(()=>{matchPage=nextPage;host.classList.remove('match-page-out-left');renderMatchPage();host.classList.add('match-page-in-right');window.setTimeout(()=>host.classList.remove('match-page-in-right'),380);},310);
+}
+function renderMatchPage(){
+ const host=document.getElementById('match-words-content');host.innerHTML='';if(matchDeck.length)mountSpeedTimer(host,'match',document.getElementById('match-category-name').textContent.replace(/ ـ وصل کردن کلمات$/,''));matchDrag=null;
+ const start=matchPage*10,items=matchDeck.slice(start,start+10),totalPages=Math.ceil(matchDeck.length/10);
+ const pageComplete=()=>items.every(item=>Object.prototype.hasOwnProperty.call(matchAnswers,item.id));
+ const allComplete=()=>matchDeck.every(item=>Object.prototype.hasOwnProperty.call(matchAnswers,item.id));
+ if(matchFinished){
+  const correct=matchDeck.filter(item=>String(matchAnswers[item.id])===String(item.id)).length;
+  const score=Math.min(20,Math.round((correct/matchDeck.length)*20)+matchSpeedBonus);const summary=document.createElement('div');summary.className='match-progress match-result-summary';summary.textContent='نتیجهٔ کل: '+fa(correct)+' پاسخ درست از '+fa(matchDeck.length)+' ـ نمره: '+fa(score)+' از ۲۰'+(matchSpeedBonus?' (با ۱ نمرهٔ تشویقی سرعت)':'');
+  const comment=document.createElement('p');comment.className='extra-score-comment';comment.style.cssText='text-align:center;font-weight:700;margin:10px 0 16px';comment.textContent=extraScoreMessage(score);host.append(summary,comment);
+ }
+ const progress=document.createElement('div');progress.className='match-progress';progress.textContent=`صفحهٔ ${fa(matchPage+1)} از ${fa(totalPages)} ـ کلمات ${fa(start+1)} تا ${fa(start+items.length)} از ${fa(matchDeck.length)}`;
+ const help=document.createElement('p');help.className='match-help';help.textContent=matchFinished?'نتیجهٔ این صفحه مشخص شده است. امکان تغییر پاسخ‌ها وجود ندارد.':'نقطهٔ کنار هر کلمه را به نقطهٔ معنی آن وصل کن. پاسخ‌ها پس از زدن پایان مشخص می‌شوند.';
+ const board=document.createElement('div');board.className='match-board';board.id='match-board';board.style.touchAction='none';
+ const words=document.createElement('div');words.className='match-column words';const meanings=document.createElement('div');meanings.className='match-column meanings';
+ const wordNodes={},meaningNodes={};
+ items.forEach(item=>{
+  const row=document.createElement('div');row.className='match-item';row.dataset.id=String(item.id);
+  const dot=document.createElement('button');dot.type='button';dot.className='match-dot';dot.dataset.side='word';dot.dataset.id=String(item.id);dot.setAttribute('aria-label','نقطهٔ کلمه '+item.word);
+  const label=document.createElement('span');label.className='match-label';label.textContent=item.word;
+  const status=document.createElement('span');status.className='match-status';status.setAttribute('aria-hidden','true');
+  row.append(dot,label,status);words.append(row);wordNodes[item.id]=row;
+ });
+ shuffleCards(items).forEach(item=>{
+  const row=document.createElement('div');row.className='match-item';row.dataset.id=String(item.id);
+  const label=document.createElement('span');label.className='match-label';label.textContent=item.meaning;
+  const dot=document.createElement('button');dot.type='button';dot.className='match-dot';dot.dataset.side='meaning';dot.dataset.id=String(item.id);dot.setAttribute('aria-label','نقطهٔ معنی '+item.meaning);
+  row.append(label,dot);meanings.append(row);meaningNodes[item.id]=row;
+ });
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','match-lines');svg.setAttribute('aria-hidden','true');board.append(words,meanings,svg);host.append(progress,help,board);
+ const point=dot=>{const br=board.getBoundingClientRect(),r=dot.getBoundingClientRect();return{x:r.left-br.left+r.width/2,y:r.top-br.top+r.height/2};};
+ const drawSavedLines=()=>{svg.innerHTML='';items.forEach(item=>{if(!Object.prototype.hasOwnProperty.call(matchAnswers,item.id))return;const targetId=String(matchAnswers[item.id]),a=point(wordNodes[item.id].querySelector('.match-dot')),b=point(meaningNodes[targetId]?.querySelector('.match-dot'));if(!b)return;const line=document.createElementNS('http://www.w3.org/2000/svg','line');line.setAttribute('x1',a.x);line.setAttribute('y1',a.y);line.setAttribute('x2',b.x);line.setAttribute('y2',b.y);if(matchFinished)line.classList.add(targetId===item.id?'correct':'wrong');svg.append(line);});};
+ drawSavedLines();
+ if(matchFinished){
+  items.forEach(item=>{
+   const chosen=String(matchAnswers[item.id]),ok=chosen===String(item.id);
+   wordNodes[item.id].classList.add(ok?'match-correct':'match-wrong');
+   wordNodes[item.id].querySelector('.match-dot').hidden=true;
+   const status=wordNodes[item.id].querySelector('.match-status');status.textContent=ok?'✓':'×';status.classList.add(ok?'check-animated':'cross-animated');
+   if(meaningNodes[chosen]){meaningNodes[chosen].classList.add(ok?'match-correct':'match-wrong');meaningNodes[chosen].querySelector('.match-dot').hidden=true;}
+  });
+ }
+ const nav=document.createElement('div');nav.className='match-nav';
+ if(matchPage>0){const prev=document.createElement('button');prev.type='button';prev.className='match-next';prev.textContent='صفحهٔ قبل';prev.addEventListener('click',()=>changeMatchPage(matchPage-1));nav.append(prev);}
+ if(matchPage<totalPages-1){const next=document.createElement('button');next.type='button';next.className='match-next';next.textContent='صفحهٔ بعد';next.disabled=!matchFinished&&!pageComplete();next.addEventListener('click',()=>{if(!matchFinished&&!pageComplete())return;changeMatchPage(matchPage+1);});nav.append(next);}
+ else if(allComplete()&&!matchFinished){const finish=document.createElement('button');finish.type='button';finish.className='match-next';finish.textContent='پایان';finish.addEventListener('click',()=>{if(!allComplete())return;matchFinished=true;const speedResult=finishSpeedTimer();const matchCorrect=matchDeck.filter(item=>String(matchAnswers[item.id])===String(item.id)).length;matchSpeedBonus=claimSpeedBonus('match',matchDeck.length,speedResult,matchCorrect===matchDeck.length);renderMatchPage();appendSpeedRecord(host,speedResult);});nav.append(finish);}
+ if(nav.children.length)host.append(nav);
+ if(matchFinished)return;
+ let preview=null;
+ board.addEventListener('pointerdown',e=>{const dot=e.target.closest('.match-dot');if(!dot||dot.dataset.side!=='word')return;e.preventDefault();try{board.setPointerCapture(e.pointerId);}catch(err){}matchDrag=dot;preview=document.createElementNS('http://www.w3.org/2000/svg','line');preview.setAttribute('stroke','#9A9A9A');preview.setAttribute('stroke-width','3');preview.setAttribute('stroke-linecap','round');let svg=board.querySelector('.match-lines');if(!svg){svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','match-lines');board.append(svg);}svg.append(preview);const p=point(dot);preview.setAttribute('x1',p.x);preview.setAttribute('y1',p.y);preview.setAttribute('x2',p.x);preview.setAttribute('y2',p.y);});
+ board.addEventListener('pointermove',e=>{if(!matchDrag||!preview)return;const br=board.getBoundingClientRect();preview.setAttribute('x2',e.clientX-br.left);preview.setAttribute('y2',e.clientY-br.top);});
+ const finishDrag=e=>{if(!matchDrag)return;const source=matchDrag;matchDrag=null;if(preview){preview.remove();preview=null;}const target=document.elementFromPoint(e.clientX,e.clientY)?.closest?.('.match-dot');if(!target||target.dataset.side!=='meaning'||!board.contains(target))return;matchAnswers[String(source.dataset.id)]=String(target.dataset.id);drawSavedLines();const navButtons=nav.querySelectorAll('button');navButtons.forEach(button=>{if(button.textContent==='صفحهٔ بعد')button.disabled=!pageComplete();});if(matchPage===totalPages-1&&allComplete()&&!nav.querySelector('[data-match-finish]')){const finish=document.createElement('button');finish.type='button';finish.className='match-next';finish.dataset.matchFinish='1';finish.textContent='پایان';finish.addEventListener('click',()=>{if(!allComplete())return;matchFinished=true;const speedResult=finishSpeedTimer();const matchCorrect=matchDeck.filter(item=>String(matchAnswers[item.id])===String(item.id)).length;matchSpeedBonus=claimSpeedBonus('match',matchDeck.length,speedResult,matchCorrect===matchDeck.length);renderMatchPage();appendSpeedRecord(host,speedResult);});nav.append(finish);if(!nav.isConnected)host.append(nav);}};
+ board.addEventListener('pointerup',finishDrag);board.addEventListener('pointercancel',()=>{matchDrag=null;if(preview){preview.remove();preview=null;}});
+}
+document.getElementById('open-match-words').addEventListener('click',beginMatchWords);
+document.getElementById('back-from-match').addEventListener('click',()=>{if(!matchFinished)stopSpeedTimer();const panel=document.getElementById('match-words-panel');panel.classList.remove('drop-in','lift-out');void panel.offsetWidth;panel.classList.add('lift-out');const finish=()=>{if(panel.hidden)return;panel.hidden=true;panel.classList.remove('lift-out');const home=document.getElementById('extra-home');home.hidden=false;home.classList.remove('rise-in');void home.offsetWidth;home.classList.add('rise-in');window.scrollTo(0,0);};panel.addEventListener('animationend',finish,{once:true});window.setTimeout(()=>{if(!panel.hidden)finish();},550);});
+
+document.getElementById('back-to-extra').addEventListener('click',()=>{if(puzzleIndex<puzzleDeck.length)stopSpeedTimer();const panel=document.getElementById('word-puzzle-panel');panel.classList.remove('drop-in','lift-out');void panel.offsetWidth;panel.classList.add('lift-out');const finish=()=>{if(panel.hidden)return;panel.hidden=true;panel.classList.remove('lift-out');const home=document.getElementById('extra-home');home.hidden=false;home.classList.remove('rise-in');void home.offsetWidth;home.classList.add('rise-in');window.scrollTo(0,0);};panel.addEventListener('animationend',finish,{once:true});window.setTimeout(()=>{if(!panel.hidden)finish();},550);});
+
+let currentAppPage='daily';
+function showAppPage(page){
+ if(document.getElementById('practice-page').classList.contains('show'))return;
+ if(page===currentAppPage)return;
+ const pageOrder={add:0,daily:1,extra:2};
+ const movingRight=pageOrder[page]<pageOrder[currentAppPage];
+ const stage=document.getElementById('page-stage');
+ // از صفحهٔ فعلی یک لایهٔ تصویری می‌گیریم تا هم‌زمان با ورود صفحهٔ تازه خارج شود.
+ const outgoing=stage.cloneNode(true);
+ outgoing.removeAttribute('id');
+ outgoing.className='page-stage-out '+(movingRight?'out-to-left':'out-to-right');
+ outgoing.setAttribute('aria-hidden','true');
+ stage.parentElement.appendChild(outgoing);
+ stage.classList.remove('in-from-left','in-from-right');
+ stage.classList.add(movingRight?'in-from-right':'in-from-left');
+ outgoing.addEventListener('animationend',()=>outgoing.remove(),{once:true});
+ window.setTimeout(()=>{if(outgoing.isConnected)outgoing.remove();},450);
+ void stage.offsetWidth;
+ currentAppPage=page;
+ document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===page));
+ document.querySelector('.calendar').style.display=page==='daily'?'':'none';
+ document.querySelector('.selected-info').style.display=page==='daily'?'':'none';
+ document.querySelector('.practice').style.display=page==='daily'?'':'none';
+ document.getElementById('practice-page').classList.remove('show');
+ document.getElementById('add-page').classList.toggle('show',page==='add');
+ document.getElementById('extra-page').classList.toggle('show',page==='extra');
+ document.getElementById('page-title').textContent=({add:'افزودن',daily:'تمرین روزانه',extra:'تمرین اضافه'})[page];
+ if(page==='add')refreshAddManager();
+ if(page==='extra'){document.querySelector('.add-page').classList.remove('show');document.getElementById('page-title').textContent='تمرین اضافه';}
+ window.scrollTo(0,0);
+}
+document.querySelectorAll('.nav').forEach(btn=>btn.addEventListener('click',()=>showAppPage(btn.dataset.page)));
+renderCategories();render();
+refreshCardQuota();updateDailyWallet();
+</script></body></html>
